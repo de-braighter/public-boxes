@@ -1,4 +1,5 @@
 // Checks that this repository is complete by itself. It needs Node.js only and installs nothing.
+// Start it as `node .github/checks/boxes.test.mjs`. Under `node --test`, tests that a skill starts itself print nothing.
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
@@ -13,8 +14,6 @@ const RELATIVE_LINK_PATTERN = /\]\((?![a-z][a-z0-9+.-]*:|#)([^)#\s]+)/gi;
 /** Links of a starter file lead to places in the repository that receives it. */
 const STARTER_FILES_SEGMENT = "/files/";
 const execFileAsync = promisify(execFile);
-// A skill may start tests of its own, and those print nothing when they take themselves for a part of this run.
-delete process.env.NODE_TEST_CONTEXT;
 
 async function listFiles(directory) {
   const entries = await fs.readdir(path.join(ROOT, directory), { recursive: true, withFileTypes: true });

@@ -28,7 +28,7 @@ jobs:
           node-version: "24"
 
       - name: Check the catalog, the links, the licence and the scripts
-        run: node --test .github/checks/boxes.test.mjs
+        run: node .github/checks/boxes.test.mjs
 
       - name: Run the tests of the skills
         run: node --test "yard/**/evals/*.test.mjs"
