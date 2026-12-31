@@ -2,7 +2,12 @@
 id: concept-requirement-test-evidence
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{docs/specs,evidence,tools}/**"
 summary: >-
   Writes one table per release that leads from each issue and its acceptance
