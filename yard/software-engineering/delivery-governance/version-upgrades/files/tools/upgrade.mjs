@@ -3,6 +3,7 @@
 // Usage: node tools/upgrade.mjs spring | angular
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 
 const POM = "backend/pom.xml";
 const PACKAGE = "frontend/package.json";
@@ -44,7 +45,7 @@ function chooseSpringStep(version) {
 function upgradeSpring() {
   const before = readSpringVersion();
   const { next, args } = chooseSpringStep(before);
-  run(process.platform === "win32" ? "mvnw.cmd" : "./mvnw", ["--batch-mode", "--no-transfer-progress", REWRITE_PLUGIN, ...args], "backend");
+  run(process.platform === "win32" ? "mvnw.cmd" : "./mvnw", ["--batch-mode", "--no-transfer-progress", REWRITE_PLUGIN, ...args], path.dirname(POM));
   // Happens when the Maven repository refused an answer. OpenRewrite keeps that in ~/.rewrite-cache.
   if (UNRESOLVED_VERSION_REGEX.test(readFileSync(POM, "utf8"))) {
     throw new Error(`${POM} holds a version that ends in x. Run git restore ., delete ~/.rewrite-cache and try again.`);
@@ -60,7 +61,7 @@ function upgradeAngular() {
   if (!before) throw new Error(`${PACKAGE} names no version of @angular/core.`);
   const next = before + 1;
   const names = ["@angular/core", "@angular/cli", ...TOGETHER_WITH_CORE.filter((name) => name in installed)];
-  run("npx", ["ng", "update", ...names.map((name) => `${name}@${next}`)], "frontend");
+  run("npx", ["ng", "update", ...names.map((name) => `${name}@${next}`)], path.dirname(PACKAGE));
   return { before, next, check: "npm run verify" };
 }
 

@@ -2,7 +2,12 @@
 id: concept-version-upgrades
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{backend/pom.xml,frontend/package.json,tools/**}"
 summary: >-
   One command per step to the next version of Spring Boot or Angular, which
