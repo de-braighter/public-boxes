@@ -2,8 +2,12 @@
 id: concept-release-environments
 type: concept
 status: active
-version: "1.0.1"
+version: "1.0.2"
 releases:
+  - version: "1.0.2"
+    from_version: "1.0.1"
+    policy: optional
+    tier: no-op
   - version: "1.0.1"
     from_version: "1.0.0"
     policy: optional

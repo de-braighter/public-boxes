@@ -2,8 +2,12 @@
 id: concept-affected-parts-pipeline
 type: concept
 status: active
-version: "1.2.0"
+version: "1.2.1"
 releases:
+  - version: "1.2.1"
+    from_version: "1.2.0"
+    policy: optional
+    tier: no-op
   - version: "1.2.0"
     from_version: "1.1.0"
     policy: optional
