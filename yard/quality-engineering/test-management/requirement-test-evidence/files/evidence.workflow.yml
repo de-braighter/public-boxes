@@ -1,0 +1,68 @@
+name: evidence
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: evidence
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      # Every test runs, not only those of affected parts. A failed one must stand in the evidence, so the job goes on.
+      - name: Test the backend
+        if: ${{ !cancelled() }}
+        working-directory: backend
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Test the page
+        if: ${{ !cancelled() }}
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run generate --if-present
+          npx ng test --watch=false --reporters=junit --output-file=reports/unit.xml
+
+      - name: Use the application in a browser
+        if: ${{ !cancelled() }}
+        working-directory: frontend
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: reports/browser.xml
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test --reporter=junit
+
+      - name: Join criteria, tests and results
+        if: ${{ !cancelled() }}
+        run: node tools/write-test-evidence.mjs "$GITHUB_SHA" backend/target/surefire-reports frontend/reports/unit.xml frontend/reports/browser.xml
+
+      - name: Keep the evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-evidence-${{ github.ref_name }}
+          path: |
+            evidence
+            backend/target/surefire-reports/*.xml
+            frontend/reports/unit.xml
+            frontend/reports/browser.xml
+          if-no-files-found: error
+          retention-days: 90

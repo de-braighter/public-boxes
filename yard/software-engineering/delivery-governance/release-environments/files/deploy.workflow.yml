@@ -1,0 +1,97 @@
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      image:
+        type: string
+        required: true
+  # The way back: choose the environment and paste the image of an earlier release.
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Where"
+        type: environment
+        required: true
+      image:
+        description: "Image with its digest, from the summary of an earlier run"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+  attestations: read
+
+jobs:
+  deploy:
+    name: deploy
+    # The rules of the environment decide who must approve. They hold for the way back too.
+    environment: ${{ inputs.environment }}
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    env:
+      IMAGE: ${{ inputs.image }}
+      REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Refuse an image that this repository did not build
+        run: |
+          case "$IMAGE" in
+            "ghcr.io/${GITHUB_REPOSITORY,,}@sha256:"*) ;;
+            *) echo "::error::$IMAGE is not an image of this repository."; exit 1 ;;
+          esac
+
+      - name: Check the signature of the image
+        if: ${{ vars.SIGNED_IMAGES == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$REGISTRY_TOKEN"
+          gh attestation verify "oci://$IMAGE" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/deliver.yml"
+
+      - name: Prepare the connection to the host
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST_KEY: ${{ vars.DEPLOY_HOST_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$DEPLOY_HOST_KEY" >> ~/.ssh/known_hosts
+
+      - name: Deploy, or return to the previous image
+        env:
+          DOCKER_HOST: ${{ vars.DOCKER_HOST }}
+          DATABASE_URL: ${{ vars.DATABASE_URL }}
+          DATABASE_USERNAME: ${{ vars.DATABASE_USERNAME }}
+          DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
+          SIGN_IN_ISSUER: ${{ vars.SIGN_IN_ISSUER }}
+          SIGN_IN_CLIENT_ID: ${{ vars.SIGN_IN_CLIENT_ID }}
+          SIGN_IN_CLIENT_SECRET: ${{ secrets.SIGN_IN_CLIENT_SECRET }}
+          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ vars.OTEL_EXPORTER_OTLP_ENDPOINT }}
+          METRICS_ENABLED: ${{ vars.OTEL_EXPORTER_OTLP_ENDPOINT != '' }}
+        run: |
+          : "${DOCKER_HOST:?Set DOCKER_HOST in this environment. Without it the release would start on the runner.}"
+          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$REGISTRY_TOKEN"
+          node tools/deploy.mjs "$IMAGE"
+
+      - name: Remove the key and the sign-in
+        if: ${{ always() }}
+        run: |
+          rm -f ~/.ssh/id_ed25519
+          docker logout ghcr.io
+
+      - name: Note the image for the way back
+        env:
+          TARGET: ${{ inputs.environment }}
+        run: printf 'Running in %s:\n\n    %s\n' "$TARGET" "$IMAGE" >> "$GITHUB_STEP_SUMMARY"

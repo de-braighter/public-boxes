@@ -1,0 +1,14 @@
+version: 1
+
+terms:
+  - term: customer-account
+    definition: "Authenticated organization or individual identity owning subscriptions and orders."
+    forbidden_synonyms:
+      - client-profile
+      - buyer-record
+
+  - term: order-invoice
+    definition: "Immutable billing statement issued once a customer order is confirmed."
+    forbidden_synonyms:
+      - billing-slip
+      - charge-voucher

@@ -1,0 +1,52 @@
+openapi: "3.1.0"
+info:
+  title: "Governed Service API"
+  version: "1.0.0"
+  summary: "Contract-first HTTP API baseline with RFC 9457 Problem Details and cursor pagination."
+components:
+  parameters:
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: "Client-generated UUID guaranteeing at-most-once mutation execution."
+      schema:
+        type: string
+        format: uuid
+    PageCursorQuery:
+      name: cursor
+      in: query
+      required: false
+      description: "Opaque pagination cursor returned by the previous page."
+      schema:
+        type: string
+    PageLimitQuery:
+      name: limit
+      in: query
+      required: false
+      description: "Maximum items per page (1-100)."
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+  schemas:
+    ProblemDetails:
+      type: object
+      additionalProperties: false
+      required: [type, title, status, detail]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        trace_id:
+          type: string
+paths: {}

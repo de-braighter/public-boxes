@@ -1,0 +1,9 @@
+mutates_state: true
+should_trigger:
+  - "write the change specification for SHOP-123"
+  - "turn this Jira issue into acceptance criteria before we build it"
+  - "draft docs/specs for the voucher feature with Given, When and Then"
+should_not_trigger:
+  - "record why we chose PostgreSQL over MongoDB as a Design Note"
+  - "fix the typo in the cart headline"
+  - "open a pull request for SHOP-123"

@@ -1,0 +1,28 @@
+{
+  "realm": "shop",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "shop-web",
+      "secret": "only-for-this-computer",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:4200/login/oauth2/code/shop", "http://localhost:8080/login/oauth2/code/shop"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200##http://localhost:8080"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "ada",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "email": "ada@example.invalid",
+      "credentials": [{ "type": "password", "value": "ada", "temporary": false }]
+    }
+  ]
+}

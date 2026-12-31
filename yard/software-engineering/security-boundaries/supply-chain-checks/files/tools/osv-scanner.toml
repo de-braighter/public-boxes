@@ -1,0 +1,6 @@
+# Known weaknesses that a person accepted for a limited time. The check refuses an entry without an end and a reason.
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-01-31
+# reason = "SHOP-42: only reached by the build, the fix comes with Angular 23"

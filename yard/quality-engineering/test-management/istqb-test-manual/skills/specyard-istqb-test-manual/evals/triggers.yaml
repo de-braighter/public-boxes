@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "create an operational ISTQB Test Manual and execution runbook for our project"
+  - "run specyard-istqb-test-manual to document test setup, suite commands, and defect triage"
+  - "generate docs/testing/test-manual.md with exploratory testing charters and release sign-off"
+  - "update our project's ISTQB Test Manual with current npm test and E2E container commands"
+should_not_trigger:
+  - "define the high-level product risk classes in docs/testing/test-strategy.md"
+  - "build the requirement traceability matrix in docs/testing/test-concept.md"
+  - "squash merge pull request #51 onto main after Ubicloud CI turns green"
+  - "onboard a customer project into specyard-crm using specyard-crm-onboard"

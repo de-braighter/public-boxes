@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "create an ISTQB Test Strategy for our concrete software project"
+  - "run specyard-istqb-test-strategy to define product risk taxonomy, test levels, and exit criteria"
+  - "generate docs/testing/test-strategy.md aligned with ISTQB risk classes and defect severity"
+  - "audit and update our project's ISTQB Test Strategy document"
+should_not_trigger:
+  - "write the operational ISTQB Test Manual execution runbook with specyard-istqb-test-manual"
+  - "generate the requirement traceability matrix in docs/testing/test-concept.md"
+  - "squash merge pull request #50 onto main after Ubicloud CI passes"
+  - "onboard a new customer assortment into specyard-crm"

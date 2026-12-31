@@ -1,0 +1,7 @@
+{
+  "parts": {
+    "backend": ["backend/", "api/"],
+    "frontend": ["frontend/", "api/"]
+  },
+  "documents": ["docs/", "README.md"]
+}

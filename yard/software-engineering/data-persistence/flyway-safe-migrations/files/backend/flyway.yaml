@@ -1,0 +1,8 @@
+# Goes into backend/src/main/resources/application.yaml.
+spring:
+  flyway:
+    # The second folder holds afterConnect.sql, which sets the limit for waiting.
+    locations: classpath:db/migration, classpath:db/callback
+    postgresql:
+      # Without this, "create index concurrently" waits forever for the transaction of Flyway itself.
+      transactional-lock: false

@@ -1,0 +1,55 @@
+# Two alerts for Grafana, loaded from its folder provisioning/alerting. Each one names its entry in the runbook.
+# Add an alert only when someone has to act on it at night.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: shop
+    folder: Shop
+    interval: 1m
+    rules:
+      - uid: shop-requests-fail
+        title: Requests fail
+        condition: fails
+        for: 2m
+        # Without requests there is no share. The second alert watches for silence.
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "More than 5 percent of the requests end in an error of the service."
+          runbook: docs/runbook/service-errors.md
+        labels: { service: shop-backend }
+        data:
+          - refId: share
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: share
+              instant: true
+              expr: >-
+                sum(rate(http_server_requests_milliseconds_count{service_name="shop-backend", outcome="SERVER_ERROR"}[5m]))
+                / sum(rate(http_server_requests_milliseconds_count{service_name="shop-backend"}[5m]))
+          - refId: fails
+            datasourceUid: __expr__
+            model: { refId: fails, type: math, expression: "$share > 0.05" }
+
+      - uid: shop-service-silent
+        title: Service is silent
+        condition: silent
+        for: 2m
+        noDataState: Alerting
+        execErrState: Error
+        annotations:
+          summary: "No measurement arrived for five minutes."
+          runbook: docs/runbook/service-silent.md
+        labels: { service: shop-backend }
+        data:
+          - refId: arrived
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: arrived
+              instant: true
+              expr: sum(count_over_time(jvm_memory_used_bytes{service_name="shop-backend"}[5m]))
+          - refId: silent
+            datasourceUid: __expr__
+            model: { refId: silent, type: math, expression: "$arrived < 1" }

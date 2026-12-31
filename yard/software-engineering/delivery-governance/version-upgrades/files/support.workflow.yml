@@ -1,0 +1,28 @@
+name: support
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  pull_request:
+    paths: ["tools/check-support.mjs", ".github/workflows/support.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  support:
+    name: support
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Say how long the versions in use receive repairs
+        run: node tools/check-support.mjs

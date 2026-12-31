@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "scaffold a new governed skill package inside this Yard Product Box"
+  - "run specyard-skill-init to bootstrap SKILL.md, README.md, and four-tier evals"
+  - "initialize a new cross-agent skill directory under yard/ai-engineering"
+  - "create a starter skill skeleton with dry-run scripts and trigger evals"
+should_not_trigger:
+  - "open a Phase-2 blueprint pull request using specyard-pr"
+  - "squash merge PR #12 onto main after CI turns green"
+  - "run specyard compile to regenerate AGENTS.md and MCP configs"
+  - "compare Zod and Ajv in the schema-validation specialist shop"

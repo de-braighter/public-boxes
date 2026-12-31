@@ -1,0 +1,25 @@
+# One environment. tools/deploy.mjs starts it, and the environment of GitHub gives the values.
+name: shop
+services:
+  app:
+    image: ${IMAGE:?}
+    restart: unless-stopped
+    ports:
+      # Only a proxy on the same host reaches the service. Port 8081 stays inside.
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: ${DATABASE_URL:?}
+      SPRING_DATASOURCE_USERNAME: ${DATABASE_USERNAME:?}
+      SPRING_DATASOURCE_PASSWORD: ${DATABASE_PASSWORD:?}
+      # From concept-oidc-browser-sign-in and concept-spring-operations-view. Leave out what you do not use.
+      SIGN_IN_ISSUER: ${SIGN_IN_ISSUER:-}
+      SIGN_IN_CLIENT_ID: ${SIGN_IN_CLIENT_ID:-}
+      SIGN_IN_CLIENT_SECRET: ${SIGN_IN_CLIENT_SECRET:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED: ${METRICS_ENABLED:-false}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${APP_MEMORY:-768m}
+    stop_grace_period: 40s

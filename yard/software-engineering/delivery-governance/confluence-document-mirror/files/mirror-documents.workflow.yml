@@ -1,0 +1,67 @@
+name: mirror-documents
+
+on:
+  pull_request:
+    paths: ["docs/**", "tools/mirror-documents.mjs", ".github/workflows/mirror-documents.yml"]
+  push:
+    branches: [main]
+    paths: ["docs/**", "tools/mirror-documents.mjs", ".github/workflows/mirror-documents.yml"]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      overwrite:
+        description: "Replace changes made by hand in Confluence"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-documents-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check-documents
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Convert every document without a connection
+        run: node tools/mirror-documents.mjs check
+
+  publish:
+    name: publish-documents
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Update the pages in Confluence
+        env:
+          CONFLUENCE_API_KEY: ${{ secrets.CONFLUENCE_API_KEY }}
+          CONFLUENCE_DOMAIN: ${{ vars.CONFLUENCE_DOMAIN }}
+          CONFLUENCE_ROOT_PAGE: ${{ vars.CONFLUENCE_ROOT_PAGE }}
+          CONFLUENCE_SPACE_KEY: ${{ vars.CONFLUENCE_SPACE_KEY }}
+          CONFLUENCE_USER_NAME: ${{ vars.CONFLUENCE_USER_NAME }}
+          MIRROR_COMMAND: ${{ inputs.overwrite && 'overwrite' || 'publish' }}
+          PREVIOUS_REVISION: ${{ github.event.before }}
+        run: node tools/mirror-documents.mjs "$MIRROR_COMMAND" "$PREVIOUS_REVISION"

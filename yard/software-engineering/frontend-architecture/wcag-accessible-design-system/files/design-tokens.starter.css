@@ -1,0 +1,43 @@
+:root {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink-primary: #0f172a;
+  --color-ink-muted: #475569;
+  --color-border: #cbd5e1;
+  --color-accent: #1d4ed8;
+  --color-accent-contrast: #ffffff;
+  --color-focus-ring: #2563eb;
+  --color-status-ok-bg: #ecfdf5;
+  --color-status-ok-ink: #065f46;
+  --color-status-warn-bg: #fffbeb;
+  --color-status-warn-ink: #92400e;
+  --color-status-danger-bg: #fef2f2;
+  --color-status-danger-ink: #991b1b;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

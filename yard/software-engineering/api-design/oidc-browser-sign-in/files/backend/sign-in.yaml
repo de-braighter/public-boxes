@@ -1,0 +1,20 @@
+# Goes into backend/src/main/resources/application.yaml. The three values come from the environment, never from Git.
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        same-site: lax
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          shop:
+            client-id: ${SIGN_IN_CLIENT_ID}
+            client-secret: ${SIGN_IN_CLIENT_SECRET}
+            scope: openid, profile
+        provider:
+          shop:
+            issuer-uri: ${SIGN_IN_ISSUER}

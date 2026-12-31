@@ -1,0 +1,30 @@
+<!-- Goes into build/plugins of backend/pom.xml. Runs before every compile and writes to target/generated-sources. -->
+<plugin>
+  <groupId>org.openapitools</groupId>
+  <artifactId>openapi-generator-maven-plugin</artifactId>
+  <version>7.29.0</version>
+  <executions>
+    <execution>
+      <goals><goal>generate</goal></goals>
+      <configuration>
+        <inputSpec>${project.basedir}/../api/openapi.yaml</inputSpec>
+        <generatorName>spring</generatorName>
+        <apiPackage>example.shop.contract</apiPackage>
+        <modelPackage>example.shop.contract</modelPackage>
+        <generateSupportingFiles>false</generateSupportingFiles>
+        <configOptions>
+          <interfaceOnly>true</interfaceOnly>
+          <skipDefaultInterface>true</skipDefaultInterface>
+          <useSpringBoot4>true</useSpringBoot4>
+          <useJackson3>true</useJackson3>
+          <useTags>true</useTags>
+          <openApiNullable>false</openApiNullable>
+          <documentationProvider>none</documentationProvider>
+          <annotationLibrary>none</annotationLibrary>
+          <useResponseEntity>false</useResponseEntity>
+          <useSpringBuiltInValidation>true</useSpringBuiltInValidation>
+        </configOptions>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>

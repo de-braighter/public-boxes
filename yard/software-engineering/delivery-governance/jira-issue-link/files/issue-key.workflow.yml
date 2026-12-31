@@ -1,0 +1,25 @@
+name: issue-key
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  issue-key:
+    name: issue-key
+    if: ${{ github.event.pull_request.user.type != 'Bot' }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the title names its Jira issue
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          JIRA_PROJECT_KEYS: ${{ vars.JIRA_PROJECT_KEYS }}
+        run: node tools/check-issue-key.mjs

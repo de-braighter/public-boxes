@@ -1,0 +1,39 @@
+# One pull request a week per part for small updates, one each for a new major version.
+# A version is at least five days old, because most tampered packages are found within that time.
+# Updates that close a known weakness come at once. Turn on "Dependabot security updates" for them.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /backend
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5, semver-major-days: 30 }
+    groups:
+      backend-small: { applies-to: version-updates, update-types: [minor, patch] }
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5, semver-major-days: 30 }
+    ignore:
+      # Each version of Angular names the TypeScript it works with, so "ng update" raises it.
+      - { dependency-name: typescript, update-types: ["version-update:semver-major", "version-update:semver-minor"] }
+    groups:
+      # The packages of Angular only work in the same version.
+      angular: { applies-to: version-updates, patterns: ["@angular/*", "@angular-devkit/*", "@schematics/angular"] }
+      frontend-small: { applies-to: version-updates, update-types: [minor, patch] }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    groups:
+      actions: { applies-to: version-updates, patterns: ["*"] }
+
+  # The base image of the Dockerfile from concept-release-environments.
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    ignore:
+      # A new Java is a decision: raise java.version in pom.xml, the workflows and this image together.
+      - { dependency-name: eclipse-temurin, update-types: ["version-update:semver-major"] }

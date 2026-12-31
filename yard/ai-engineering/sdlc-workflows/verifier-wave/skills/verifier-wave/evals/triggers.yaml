@@ -1,0 +1,9 @@
+mutates_state: false
+should_trigger:
+  - "run the verifier-wave across build-test, reviewer, architecture, and quality before opening a PR"
+  - "execute the parallel pre-PR merge gate wave on our current branch diff"
+  - "check this branch with all four read-only verifier subagents"
+should_not_trigger:
+  - "draft a new DN-NNNN Design Note in docs/design-notes"
+  - "implement a new PostgreSQL migration for customer invoices"
+  - "squash-merge pull request 116 onto main"

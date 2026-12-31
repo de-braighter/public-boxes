@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "create an ISTQB Test Concept and requirement traceability matrix for our project"
+  - "run specyard-istqb-test-concept to map active briefs to test items and design techniques"
+  - "generate docs/testing/test-concept.md following ISO 29119-3 and ISTQB test planning"
+  - "update our project Test Concept with equivalence partitioning, boundary values, and scope"
+should_not_trigger:
+  - "create the high-level product risk taxonomy in docs/testing/test-strategy.md"
+  - "write the hands-on test execution and defect triage manual in test-manual.md"
+  - "open a Phase-2 blueprint pull request using specyard-pr"
+  - "scaffold a new four-tier skill directory using specyard-skill-init"

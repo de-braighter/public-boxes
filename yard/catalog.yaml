@@ -1,0 +1,341 @@
+version: 1
+public_boxes:
+  - arch-angular-feature-application
+  - arch-modular-spring-service
+  - arch-ports-and-adapters
+  - arch-shared-core-adapters
+  - concept-affected-parts-pipeline
+  - concept-agent-security-boundaries
+  - concept-ai-first-markdown
+  - concept-angular-test-levels
+  - concept-architectural-fitness-functions
+  - concept-archunit-boundary-tests
+  - concept-change-specification
+  - concept-confluence-document-mirror
+  - concept-container-health-and-graceful-shutdown
+  - concept-contract-code-generation
+  - concept-design-notes-workflow
+  - concept-disposable-container-e2e-harness
+  - concept-domain-brain-authority
+  - concept-expand-contract-migrations
+  - concept-flyway-safe-migrations
+  - concept-github-squash-delivery
+  - concept-incident-follow-up
+  - concept-istqb-test-concept
+  - concept-istqb-test-manual
+  - concept-istqb-test-strategy
+  - concept-jira-issue-link
+  - concept-mdast-markdown-inspection
+  - concept-modular-ui-state-boundaries
+  - concept-native-node-typescript-cli
+  - concept-node-native-testing
+  - concept-node-postgres-operational-store
+  - concept-offsite-object-storage-backups
+  - concept-oidc-browser-sign-in
+  - concept-openapi-contract-first
+  - concept-opentelemetry-structured-telemetry
+  - concept-pii-redaction-and-retention
+  - concept-portable-agent-skills
+  - concept-readable-code-and-naming
+  - concept-release-environments
+  - concept-requirement-test-evidence
+  - concept-safe-execution-and-boundaries
+  - concept-spring-operations-view
+  - concept-spring-test-levels
+  - concept-stdio-mcp-server
+  - concept-streamable-http-mcp-server
+  - concept-strict-modular-typescript
+  - concept-supply-chain-checks
+  - concept-ubiquitous-language-glossary
+  - concept-verifier-wave
+  - concept-version-upgrades
+  - concept-wcag-accessible-design-system
+  - concept-webhook-signature-and-replay-defense
+  - concept-zero-trust-api-auth
+  - concept-zod-frontmatter-validation
+bundles:
+  - id: bundle-spring-angular-start
+    title: "Start: Spring Boot and Angular"
+    category: SDLC & Governance
+    description: "From the Jira issue to a checked merge: agreed change, one API
+      contract, backend and frontend, tests in a real browser, one pipeline, and
+      documentation in Confluence."
+    root_boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-contract-code-generation
+      - concept-change-specification
+      - concept-jira-issue-link
+      - concept-affected-parts-pipeline
+      - concept-confluence-document-mirror
+    boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-contract-code-generation
+      - concept-change-specification
+      - concept-jira-issue-link
+      - concept-affected-parts-pipeline
+      - concept-confluence-document-mirror
+      - concept-ai-first-markdown
+      - concept-github-squash-delivery
+      - concept-openapi-contract-first
+      - concept-portable-agent-skills
+    stacks:
+      - java-spring
+      - typescript-angular
+  - id: bundle-spring-angular-team
+    title: "Team: From Idea to Operation"
+    category: SDLC & Governance
+    description: The package Start, plus agreed designs, a review by four agents,
+      sign-in, safe migrations, releases with a way back, a view of the running
+      service, updates and incidents that teach.
+    root_boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-contract-code-generation
+      - concept-change-specification
+      - concept-jira-issue-link
+      - concept-affected-parts-pipeline
+      - concept-confluence-document-mirror
+      - concept-design-notes-workflow
+      - concept-verifier-wave
+      - concept-oidc-browser-sign-in
+      - concept-flyway-safe-migrations
+      - concept-spring-operations-view
+      - concept-supply-chain-checks
+      - concept-release-environments
+      - concept-version-upgrades
+      - concept-incident-follow-up
+    boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-contract-code-generation
+      - concept-change-specification
+      - concept-jira-issue-link
+      - concept-affected-parts-pipeline
+      - concept-confluence-document-mirror
+      - concept-design-notes-workflow
+      - concept-verifier-wave
+      - concept-oidc-browser-sign-in
+      - concept-flyway-safe-migrations
+      - concept-spring-operations-view
+      - concept-supply-chain-checks
+      - concept-release-environments
+      - concept-version-upgrades
+      - concept-incident-follow-up
+      - concept-ai-first-markdown
+      - concept-container-health-and-graceful-shutdown
+      - concept-expand-contract-migrations
+      - concept-github-squash-delivery
+      - concept-openapi-contract-first
+      - concept-opentelemetry-structured-telemetry
+      - concept-portable-agent-skills
+      - concept-safe-execution-and-boundaries
+    stacks:
+      - java-spring
+      - typescript-angular
+  - id: bundle-spring-angular-regulated
+    title: "Regulated: Team With Proof"
+    category: SDLC & Governance
+    description: The package Team, plus ISTQB strategy, concept and manual,
+      protection of personal data, and a table from each issue to its test
+      results.
+    root_boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-contract-code-generation
+      - concept-change-specification
+      - concept-jira-issue-link
+      - concept-affected-parts-pipeline
+      - concept-confluence-document-mirror
+      - concept-design-notes-workflow
+      - concept-verifier-wave
+      - concept-oidc-browser-sign-in
+      - concept-flyway-safe-migrations
+      - concept-spring-operations-view
+      - concept-supply-chain-checks
+      - concept-release-environments
+      - concept-version-upgrades
+      - concept-incident-follow-up
+      - concept-istqb-test-manual
+      - concept-pii-redaction-and-retention
+      - concept-requirement-test-evidence
+    boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-contract-code-generation
+      - concept-change-specification
+      - concept-jira-issue-link
+      - concept-affected-parts-pipeline
+      - concept-confluence-document-mirror
+      - concept-design-notes-workflow
+      - concept-verifier-wave
+      - concept-oidc-browser-sign-in
+      - concept-flyway-safe-migrations
+      - concept-spring-operations-view
+      - concept-supply-chain-checks
+      - concept-release-environments
+      - concept-version-upgrades
+      - concept-incident-follow-up
+      - concept-istqb-test-manual
+      - concept-pii-redaction-and-retention
+      - concept-requirement-test-evidence
+      - concept-ai-first-markdown
+      - concept-container-health-and-graceful-shutdown
+      - concept-expand-contract-migrations
+      - concept-github-squash-delivery
+      - concept-istqb-test-concept
+      - concept-istqb-test-strategy
+      - concept-openapi-contract-first
+      - concept-opentelemetry-structured-telemetry
+      - concept-portable-agent-skills
+      - concept-safe-execution-and-boundaries
+    stacks:
+      - java-spring
+      - typescript-angular
+  - id: bundle-nocode-knowledge
+    title: No-Code Knowledge & Governance
+    category: No-Code / Docs & Specs
+    description: Pure Markdown workbench for product specs, research, RFCs, domain
+      glossaries, cited Domain Brain, and AI safety.
+    root_boxes:
+      - concept-ai-first-markdown
+      - concept-ubiquitous-language-glossary
+      - concept-domain-brain-authority
+      - concept-design-notes-workflow
+      - concept-agent-security-boundaries
+    boxes:
+      - concept-ai-first-markdown
+      - concept-ubiquitous-language-glossary
+      - concept-domain-brain-authority
+      - concept-design-notes-workflow
+      - concept-agent-security-boundaries
+    stacks: []
+  - id: bundle-ai-sdlc-workflow
+    title: AI-SDLC Workflow Core
+    category: SDLC & Governance
+    description: 1-PR Design Notes gate, 4-gate parallel Verifier Wave subagents,
+      and cited Domain Brain authority.
+    root_boxes:
+      - concept-design-notes-workflow
+      - concept-verifier-wave
+      - concept-domain-brain-authority
+    boxes:
+      - concept-design-notes-workflow
+      - concept-verifier-wave
+      - concept-domain-brain-authority
+    stacks: []
+  - id: bundle-http-api-operations
+    title: Production HTTP API & Operations
+    category: API & Observability
+    description: Contract-first OpenAPI 3.1, zero-trust auth, signed webhooks,
+      container health/shutdown probes, and OpenTelemetry.
+    root_boxes:
+      - concept-openapi-contract-first
+      - concept-zero-trust-api-auth
+      - concept-webhook-signature-and-replay-defense
+      - concept-container-health-and-graceful-shutdown
+      - concept-opentelemetry-structured-telemetry
+    boxes:
+      - concept-openapi-contract-first
+      - concept-zero-trust-api-auth
+      - concept-webhook-signature-and-replay-defense
+      - concept-container-health-and-graceful-shutdown
+      - concept-opentelemetry-structured-telemetry
+    stacks: []
+  - id: bundle-data-privacy-backups
+    title: Data Persistence, PII & Backups
+    category: Data & Compliance
+    description: Zero-downtime expand/contract SQL migrations, GDPR PII redaction,
+      PostgreSQL operational store, and offsite backups.
+    root_boxes:
+      - concept-pii-redaction-and-retention
+      - concept-node-postgres-operational-store
+      - concept-offsite-object-storage-backups
+    boxes:
+      - concept-expand-contract-migrations
+      - concept-pii-redaction-and-retention
+      - concept-node-postgres-operational-store
+      - concept-offsite-object-storage-backups
+    stacks: []
+  - id: bundle-web-frontend-ui
+    title: Web Frontend & Accessible UI
+    category: Frontend Engineering
+    description: Unidirectional UI state and view-model boundaries paired with WCAG
+      2.2 AA landmarks, focus rules, and design tokens.
+    root_boxes:
+      - concept-modular-ui-state-boundaries
+      - concept-wcag-accessible-design-system
+    boxes:
+      - concept-modular-ui-state-boundaries
+      - concept-wcag-accessible-design-system
+    stacks: []
+  - id: bundle-istqb-quality-e2e
+    title: ISTQB Quality & Container E2E
+    category: Quality Engineering
+    description: Complete ISTQB Test Strategy, risk-based Test Concept, operational
+      Test Manual skills, and disposable Docker E2E.
+    root_boxes:
+      - concept-istqb-test-manual
+      - concept-disposable-container-e2e-harness
+    boxes:
+      - concept-istqb-test-strategy
+      - concept-istqb-test-concept
+      - concept-istqb-test-manual
+      - concept-disposable-container-e2e-harness
+    stacks: []
+  - id: bundle-spring-backend
+    title: Spring Boot Backend
+    category: Backend Architecture
+    description: Runnable Spring Boot service of business modules, contract-first
+      API, tests on a real PostgreSQL, migrations checked for locks, and Jira
+      issues linked to every merge.
+    root_boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - concept-openapi-contract-first
+      - concept-flyway-safe-migrations
+      - concept-jira-issue-link
+    boxes:
+      - arch-modular-spring-service
+      - concept-spring-test-levels
+      - concept-openapi-contract-first
+      - concept-expand-contract-migrations
+      - concept-flyway-safe-migrations
+      - concept-github-squash-delivery
+      - concept-portable-agent-skills
+      - concept-jira-issue-link
+    stacks:
+      - java-spring
+  - id: bundle-angular-frontend
+    title: Angular Frontend
+    category: Frontend Engineering
+    description: Angular application of checked feature folders, browser journeys,
+      WCAG 2.2 AA rules, and Jira issues linked to every merge.
+    root_boxes:
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-wcag-accessible-design-system
+      - concept-jira-issue-link
+    boxes:
+      - arch-angular-feature-application
+      - concept-angular-test-levels
+      - concept-readable-code-and-naming
+      - concept-wcag-accessible-design-system
+      - concept-github-squash-delivery
+      - concept-portable-agent-skills
+      - concept-jira-issue-link
+    stacks:
+      - typescript-angular

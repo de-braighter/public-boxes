@@ -1,0 +1,14 @@
+<!-- Goes into the dependencies of backend/pom.xml. Spring Boot manages the versions. -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-opentelemetry</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.testcontainers</groupId>
+  <artifactId>testcontainers-grafana</artifactId>
+  <scope>test</scope>
+</dependency>

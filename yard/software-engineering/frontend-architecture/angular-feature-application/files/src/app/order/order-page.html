@@ -1,0 +1,44 @@
+<h1>Place an order</h1>
+
+@if (products.isLoading()) {
+  <p role="status">Loading the products…</p>
+} @else if (products.error()) {
+  <p role="alert">The products could not be loaded.</p>
+  <button type="button" (click)="products.reload()">Try again</button>
+} @else if (products.hasValue()) {
+  <form [formRoot]="orderForm">
+    <label for="sku">Product</label>
+    <select id="sku" [formField]="orderForm.sku" aria-describedby="sku-error">
+      <option value="">Choose a product</option>
+      @for (product of products.value(); track product.sku) {
+        <option [value]="product.sku">{{ product.title }}</option>
+      }
+    </select>
+    <p id="sku-error">
+      @if (orderForm.sku().touched()) {
+        {{ orderForm.sku().errors()[0]?.message }}
+      }
+    </p>
+
+    <label for="quantity">Quantity</label>
+    <input id="quantity" type="number" [formField]="orderForm.quantity" aria-describedby="quantity-error" />
+    <p id="quantity-error">
+      @if (orderForm.quantity().touched()) {
+        {{ orderForm.quantity().errors()[0]?.message }}
+      }
+    </p>
+
+    <button type="submit" [disabled]="orderForm().submitting()">Order</button>
+  </form>
+
+  <p role="status">
+    @if (outcome()?.status === 'placed') {
+      Your order was placed.
+    }
+  </p>
+  @if (outcome(); as shown) {
+    @if (shown.status === 'refused') {
+      <p role="alert">{{ shown.reason }}</p>
+    }
+  }
+}

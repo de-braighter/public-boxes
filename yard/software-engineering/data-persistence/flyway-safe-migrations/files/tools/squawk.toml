@@ -1,0 +1,10 @@
+# Settings of Squawk for tools/check-migrations.mjs. Set the major version of your production database.
+pg_version = "18.0"
+excluded_rules = [
+  # Flyway runs each migration in a transaction and keeps the list of what ran.
+  "prefer-robust-stmts",
+  # db/callback/afterConnect.sql sets the limit for every migration, and LockedTableTest proves it.
+  "require-lock-timeout",
+  # An index that is built without blocking may take longer than any fixed limit.
+  "require-statement-timeout",
+]

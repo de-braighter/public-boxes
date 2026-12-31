@@ -1,0 +1,3 @@
+*
+!backend/target/*.jar
+!frontend/dist/shop-frontend/browser

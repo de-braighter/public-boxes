@@ -1,0 +1,9 @@
+mutates_state: false
+should_trigger:
+  - "look up which upstream system feeds badge punches in our Domain Brain"
+  - "explain the canonical definition of measured activity with Brain citations"
+  - "run domain-explainer to check if overnight shift rounding is defined in glossary.md"
+should_not_trigger:
+  - "scaffold a new DN-NNNN Design Note in docs/design-notes"
+  - "squash-merge open pull request 116 onto main"
+  - "add a new REST controller endpoint in TypeScript"

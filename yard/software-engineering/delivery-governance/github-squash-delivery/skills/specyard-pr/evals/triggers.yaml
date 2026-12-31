@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "prepare and open a governed SpecYard PR for this branch"
+  - "run specyard-pr to create the Phase-2 blueprint pull request"
+  - "update the open PR body and AI token trailers using specyard-pr"
+  - "open a Phase-1 brief pull request against main"
+should_not_trigger:
+  - "squash merge PR #5 onto main now"
+  - "rebase my local feature branch onto upstream"
+  - "write unit tests for the Zod frontmatter parser"
+  - "compare modular monolith and microservices in the yard"

@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "merge"
+  - "squash merge PR #6 onto main now"
+  - "run specyard-merge to verify checks and merge the open pull request"
+  - "merge the approved blueprint PR and sync local main"
+should_not_trigger:
+  - "merge these two TypeScript configuration objects into one map"
+  - "open a new pull request for my feature branch"
+  - "resolve a git merge conflict in src/cli/index.ts"
+  - "scaffold a new SpecYard workbench"

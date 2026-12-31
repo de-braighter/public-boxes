@@ -1,0 +1,9 @@
+mutates_state: true
+should_trigger:
+  - "draft a new Design Note for our transactional outbox schema change"
+  - "allocate the next DN-NNNN number and register it in DN-0000-index.md"
+  - "run design-note-draft to scaffold an architectural decision note"
+should_not_trigger:
+  - "squash-merge open pull request 116 onto main"
+  - "fix an off-by-one pagination bug inside a single private helper"
+  - "extract starter TypeScript files for ports and adapters"
