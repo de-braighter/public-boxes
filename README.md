@@ -82,6 +82,10 @@ The tool `specyard` itself is not part of this folder.
 | [concept-zero-trust-api-auth](./yard/software-engineering/api-design/zero-trust-api-auth/datasheet.md) | Deny-by-default API authentication and object-level authorization standard preventing JWT confusion, privilege escalation, and BOLA data leaks. |
 | [concept-zod-frontmatter-validation](./yard/software-engineering/schema-validation/zod-frontmatter-validation/datasheet.md) | Parse-at-the-boundary validation for YAML manifests and Markdown frontmatter using strict Zod schemas with semantic descriptions and JSON Schema export. |
 
+## Report a Fault
+
+Open an issue in this repository. A change made here directly is lost, since the next export replaces the files.
+
 ## Licence
 
 The text of the licence is in [LICENSE](./LICENSE).
