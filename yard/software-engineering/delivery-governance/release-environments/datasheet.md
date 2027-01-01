@@ -2,8 +2,12 @@
 id: concept-release-environments
 type: concept
 status: active
-version: "1.0.2"
+version: "1.0.3"
 releases:
+  - version: "1.0.3"
+    from_version: "1.0.2"
+    policy: optional
+    tier: no-op
   - version: "1.0.2"
     from_version: "1.0.1"
     policy: optional
@@ -102,7 +106,7 @@ backend/.../identity/internal/PageSecurityConfiguration.java  # only with the si
 
 1. **Build Once:** Production MUST receive the image that ran in `test`, named by its digest. A tag such as `latest` MUST NOT be deployed, and no environment MUST get a build of its own.
 2. **People Release:** Agents MUST NOT approve, start or repeat a deployment to `production`, and MUST NOT change the rules of an environment. They MAY prepare the image and name it. `PRODUCTION_HAS_REVIEWERS` MUST NOT be set by an agent.
-3. **Keep the Way Back:** The previous release MUST run on the new schema. A migration MUST only add, as `concept-expand-contract-migrations` says. Nobody MUST undo a migration to go back.
+3. **Keep the Way Back:** The previous release MUST run on the new schema. A migration MUST only add, as `concept-expand-contract-migrations` says. Agents and people MUST NOT undo a migration to go back.
 4. **Settings Outside the Image:** Addresses and secrets MUST come from the environment of GitHub. A secret MUST NOT stand in the image, in `compose.yaml` or in a log.
 5. **Healthy Means Ready:** The state of the container MUST follow `/actuator/health/readiness`. Agents MUST NOT lengthen the waiting time to make a release pass.
 6. **Little Power in the Container:** The user without root, `read_only`, `cap_drop` and the memory limit MUST stay. Port 8081 MUST NOT be published.
