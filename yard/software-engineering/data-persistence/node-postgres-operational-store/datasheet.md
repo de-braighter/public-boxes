@@ -2,7 +2,12 @@
 id: concept-node-postgres-operational-store
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{db,src}/**"
 summary: >-
   Node.js PostgreSQL operational store using node-postgres over a peer-authenticated
@@ -63,11 +68,11 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Never Store a Database Password:** Connect through the Unix socket with peer authentication (`postgresql:///<database>?host=/var/run/postgresql`). Reject any connection URL that carries a password at startup.
+1. **Never Store a Database Password:** Services MUST connect through the Unix socket with peer authentication (`postgresql:///<database>?host=/var/run/postgresql`) and MUST reject any connection URL carrying a password at startup.
 2. **Keep SQL Behind Ports With a File-Adapter Default:** Domain code MUST depend only on store ports. The file adapter MUST stay the default when no connection URL is configured.
-3. **Separate Runtime and Migration Roles:** The runtime role holds data privileges only. Migrations run under a dedicated login role that switches to a non-login owner role with `SET ROLE`.
-4. **Apply Versioned Migrations Under an Advisory Lock:** Record each migration with its checksum, apply pending files in order inside bounded transactions, and refuse to run when an applied file changed. Tolerate applied versions unknown to an older release so rollbacks keep working.
-5. **Use Parameterized Queries Only:** Pass every dynamic value as a bind parameter (`$1`) and never build SQL text from input.
+3. **Separate Runtime and Migration Roles:** The runtime role MUST hold data privileges only, while migrations MUST run under a dedicated login role that switches to a non-login owner role with `SET ROLE`.
+4. **Apply Versioned Migrations Under an Advisory Lock:** Migrators MUST record each migration with its checksum, apply pending files in order inside bounded transactions, refuse to run when an applied file changed, and tolerate applied versions unknown to an older release so rollbacks keep working.
+5. **Use Parameterized Queries Only:** Adapters MUST pass every dynamic value as a bind parameter (`$1`) and MUST NOT build SQL text from input.
 
 ## DO and DON'T Examples
 

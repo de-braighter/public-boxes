@@ -2,7 +2,12 @@
 id: concept-opentelemetry-structured-telemetry
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "src/**"
 summary: >-
   Structured JSON logging correlated with W3C TraceContext (trace_id, span_id)
@@ -62,9 +67,9 @@ flowchart LR
 ## Mandatory Agent Rules
 
 1. **Emit Single-Line Structured JSON Logs Only:** Every production log record MUST serialize as one newline-delimited JSON object containing `timestamp` (ISO-8601), `level`, `service`, `event` (stable dot-separated identifier), and structured `attributes` — never interpolate dynamic variables into message strings.
-2. **Propagate and Attach W3C `trace_id` and `span_id`:** Extract W3C `traceparent` (`00-<traceId>-<spanId>-<flags>`) on inbound requests, attach `trace_id` and `span_id` to every log record, and forward `traceparent` on outbound calls.
-3. **Keep Metric Labels Strictly Low-Cardinality:** Label RED counters and histograms only with bounded dimensions (`route_template` like `/v1/orders/:id`, `method`, `status_class`); NEVER put `user_id`, `order_id`, or raw URLs in metric labels.
-4. **Keep `stdout` Pure on Stdio Protocol Servers:** On `stdio` MCP processes, emit structured JSON logs exclusively to `process.stderr`.
+2. **Propagate and Attach W3C `trace_id` and `span_id`:** Services MUST extract W3C `traceparent` (`00-<traceId>-<spanId>-<flags>`) on inbound requests, attach `trace_id` and `span_id` to every log record, and forward `traceparent` on outbound calls.
+3. **Keep Metric Labels Strictly Low-Cardinality:** Services MUST label RED counters and histograms only with bounded dimensions (`route_template` like `/v1/orders/:id`, `method`, `status_class`) and MUST NOT put `user_id`, `order_id`, or raw URLs in metric labels.
+4. **Keep `stdout` Pure on Stdio Protocol Servers:** On `stdio` MCP processes, loggers MUST emit structured JSON logs exclusively to `process.stderr`.
 
 ## DO and DON'T Examples
 

@@ -2,7 +2,12 @@
 id: concept-verifier-wave
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "**/*"
 summary: >-
   Dispatches four parallel read-only verifier subagents (build-test, reviewer,
@@ -76,8 +81,8 @@ flowchart LR
 
 1. **Dispatch All Four Gates Together:** When running `verifier-wave`, agents MUST dispatch `verifier-build-test`, `verifier-reviewer`, `verifier-architecture`, and `verifier-quality` in parallel against the same `base...branch` diff rather than cherry-picking a single gate.
 2. **Enforce Strictly Read-Only Gate Execution:** Verifier subagents MUST NOT edit source files, stage commits, or mutate repository state; their sole output is the structured JSON gate verdict (`gate`, `status`, `findings`).
-3. **Aggregate Deterministically:** Pass the four gate JSON payloads through `aggregate-verdicts.mjs` — any `BLOCK` status or `BLOCK` finding yields an overall `BLOCK` wave verdict, while `INCONCLUSIVE` is annotated transparently without silently masking coverage gaps.
-4. **Resolve `BLOCK` Findings Before Opening or Merging PRs:** Address concrete `file:line` `BLOCK` defects and re-run the wave before requesting merge sign-off.
+3. **Aggregate Deterministically:** Agents MUST pass the four gate JSON payloads through `aggregate-verdicts.mjs` — any `BLOCK` status or `BLOCK` finding yields an overall `BLOCK` wave verdict, while `INCONCLUSIVE` is annotated transparently without silently masking coverage gaps.
+4. **Resolve `BLOCK` Findings Before Opening or Merging PRs:** Authors MUST address concrete `file:line` `BLOCK` defects and re-run the wave before requesting merge sign-off.
 
 ## DO and DON'T Examples
 

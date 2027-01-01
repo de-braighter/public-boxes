@@ -2,7 +2,12 @@
 id: concept-ai-first-markdown
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "**/*.md"
 summary: >-
   Token-efficient AI-first Markdown standard enforcing YAML frontmatter, RFC 2119
@@ -61,11 +66,11 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Start Every Markdown File With YAML Frontmatter on Line 1:** Zone documents declare full metamodel metadata (`id`, `type`, `status`, `summary`); repository docs (`README.md`, `CONTRIBUTING.md`) declare at least `description`.
-2. **Write Controlled English With RFC 2119 Keywords:** Use capitalized `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, and `MAY` in active voice (`<= 25` words per sentence where practical) and prefer Markdown tables over dense prose paragraphs.
-3. **Respect Hard Length and Navigation Thresholds:** Keep every Markdown file `<= 300` lines; include a `## Table of Contents` linking to exact GitHub heading slugs whenever a file exceeds `120` lines or `4` non-TOC `##` sections.
-4. **Enforce Sequential Headings, Typed Code Fences, and No Raw HTML:** Use exactly one `#` title, never skip heading levels (`# -> ## -> ###`), tag every fenced code block with a language (`ts`, `yaml`, `bash`, `mermaid`), and never embed raw HTML tags.
-5. **Prefer Quoted Mermaid Diagrams Over Raster Images:** Express architectures, state machines, and flows in `mermaid` blocks with quoted labels (`Node["Label (Info)"]`) rather than binary screenshots.
+1. **Start Every Markdown File With YAML Frontmatter on Line 1:** Zone documents MUST declare full metamodel metadata (`id`, `type`, `status`, `summary`); repository docs (`README.md`, `CONTRIBUTING.md`) MUST declare at least `description`.
+2. **Write Controlled English With RFC 2119 Keywords:** Authors MUST use capitalized `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, and `MAY` in active voice (`<= 25` words per sentence where practical) and SHOULD prefer Markdown tables over dense prose paragraphs.
+3. **Respect Hard Length and Navigation Thresholds:** Every Markdown file MUST stay `<= 300` lines and MUST include a `## Table of Contents` linking to exact GitHub heading slugs whenever a file exceeds `120` lines or `4` non-TOC `##` sections.
+4. **Enforce Sequential Headings, Typed Code Fences, and No Raw HTML:** Files MUST declare exactly one `#` title, MUST NOT skip heading levels (`# -> ## -> ###`), MUST tag every fenced code block with a language (`ts`, `yaml`, `bash`, `mermaid`), and MUST NOT embed raw HTML tags.
+5. **Prefer Quoted Mermaid Diagrams Over Raster Images:** Authors SHOULD express architectures, state machines, and flows in `mermaid` blocks with quoted labels (`Node["Label (Info)"]`) rather than binary screenshots.
 
 ## DO and DON'T Examples
 

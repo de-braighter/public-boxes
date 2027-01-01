@@ -2,7 +2,12 @@
 id: concept-webhook-signature-and-replay-defense
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,api}/**"
 summary: >-
   Cryptographic HTTP webhook verification and emission standard enforcing
@@ -64,11 +69,11 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Verify Signatures Over Raw Request Bytes Before Parsing:** Compute `HMAC-SHA256` over the exact unparsed wire bytes paired with the delivery timestamp (`<timestamp>.<raw_body>`); NEVER recompute digests from `JSON.stringify(parsedBody)`.
-2. **Enforce Constant-Time Digest Comparison:** Decode hex or base64 signature digests into fixed-length byte buffers, verify identical byte lengths first, and compare exclusively with a constant-time primitive (`crypto.timingSafeEqual` in Node.js, `hmac.compare_digest` in Python, `hmac.Equal` in Go).
-3. **Reject Stale or Future-Skewed Timestamps:** Require an explicit Unix epoch timestamp header and reject deliveries outside a bounded replay tolerance window (default `<= 300` seconds) before touching database state.
-4. **Accept Dual Signing Secrets During Rotation:** Accept an ordered list of active signing secrets (primary plus retiring rotation secret) so webhook secrets can rotate without dropping in-flight deliveries.
-5. **Deduplicate At-Least-Once Deliveries by Event ID:** Record each verified provider `event_id` in an atomic uniqueness constraint or operational store before applying mutations, returning `200 OK` without re-running side effects on duplicate retries.
+1. **Verify Signatures Over Raw Request Bytes Before Parsing:** Receivers MUST compute `HMAC-SHA256` over the exact unparsed wire bytes paired with the delivery timestamp (`<timestamp>.<raw_body>`) and MUST NOT recompute digests from `JSON.stringify(parsedBody)`.
+2. **Enforce Constant-Time Digest Comparison:** Verifiers MUST decode hex or base64 signature digests into fixed-length byte buffers, verify identical byte lengths first, and compare exclusively with a constant-time primitive (`crypto.timingSafeEqual` in Node.js, `hmac.compare_digest` in Python, `hmac.Equal` in Go).
+3. **Reject Stale or Future-Skewed Timestamps:** Receivers MUST require an explicit Unix epoch timestamp header and reject deliveries outside a bounded replay tolerance window (default `<= 300` seconds) before touching database state.
+4. **Accept Dual Signing Secrets During Rotation:** Verifiers MUST accept an ordered list of active signing secrets (primary plus retiring rotation secret) so webhook secrets can rotate without dropping in-flight deliveries.
+5. **Deduplicate At-Least-Once Deliveries by Event ID:** Handlers MUST record each verified provider `event_id` in an atomic uniqueness constraint or operational store before applying mutations, returning `200 OK` without re-running side effects on duplicate retries.
 
 ## DO and DON'T Examples
 

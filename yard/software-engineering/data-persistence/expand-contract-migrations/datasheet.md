@@ -2,7 +2,12 @@
 id: concept-expand-contract-migrations
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{db,migrations,sql,src}/**"
 summary: >-
   Zero-downtime forward-only SQL migration discipline enforcing expand-and-contract
@@ -60,10 +65,10 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Follow Expand-and-Contract Across Rolling Releases:** Never rename, drop, or tighten a column type in the same deployment that updates application code; add nullable/additive structures first (`Expand`), dual-write and backfill (`Migrate`), and drop legacy columns only after zero live instances read them (`Contract`).
-2. **Guard Every DDL Migration With Explicit Lock and Statement Timeouts:** Set `lock_timeout` (for example `2s`) and `statement_timeout` at the start of every migration so blocked DDL aborts cleanly instead of stalling active production traffic.
-3. **Create Indexes and Constraints Without Blocking Reads/Writes:** Use `CREATE INDEX CONCURRENTLY` (PostgreSQL) or online DDL equivalents, and validate `NOT VALID` foreign-key/check constraints in a separate step.
-4. **Never Interpolate Dynamic Values Into SQL Strings:** Use parameterized bind placeholders exclusively (`$1`, `?`) and never hold open database transactions across external HTTP or RPC network calls.
+1. **Follow Expand-and-Contract Across Rolling Releases:** Migrations MUST NOT rename, drop, or tighten a column type in the same deployment that updates application code; add nullable/additive structures first (`Expand`), dual-write and backfill (`Migrate`), and drop legacy columns only after zero live instances read them (`Contract`).
+2. **Guard Every DDL Migration With Explicit Lock and Statement Timeouts:** Migrations MUST set `lock_timeout` (for example `2s`) and `statement_timeout` at the start of every DDL script so blocked locks abort cleanly instead of stalling active production traffic.
+3. **Create Indexes and Constraints Without Blocking Reads/Writes:** Migrations SHOULD use `CREATE INDEX CONCURRENTLY` (PostgreSQL) or online DDL equivalents, and validate `NOT VALID` foreign-key/check constraints in a separate step.
+4. **Never Interpolate Dynamic Values Into SQL Strings:** Queries MUST use parameterized bind placeholders exclusively (`$1`, `?`) and MUST NOT hold open database transactions across external HTTP or RPC network calls.
 
 ## DO and DON'T Examples
 

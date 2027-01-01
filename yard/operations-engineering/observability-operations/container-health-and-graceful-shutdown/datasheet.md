@@ -2,7 +2,12 @@
 id: concept-container-health-and-graceful-shutdown
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,Dockerfile,deploy}/**"
 summary: >-
   Production container lifecycle standard separating /healthz liveness from
@@ -62,8 +67,8 @@ flowchart LR
 ## Mandatory Agent Rules
 
 1. **Separate `/healthz` (Liveness) From `/readyz` (Readiness):** `/healthz` MUST verify only local event-loop/process health (`200 OK` without calling external databases or APIs); `/readyz` checks critical local readiness and flips immediately to `503 Service Unavailable` the instant `SIGTERM` arrives.
-2. **Handle `SIGTERM` and `SIGINT` With Bounded Draining:** On `SIGTERM`, flip readiness to `false`, stop accepting new connections (`server.close()`), flush in-flight requests and telemetry within a bounded timeout (for example `15s`), close DB pools, and exit `0`.
-3. **Use Exec-Form Container Entrypoints Under a Non-Root User:** Declare `USER` (non-root) and exec-form `ENTRYPOINT ["node", "dist/..."]` (never shell-form `npm start`) so PID 1 receives OS signals directly.
+2. **Handle `SIGTERM` and `SIGINT` With Bounded Draining:** On `SIGTERM`, services MUST flip readiness to `false`, stop accepting new connections (`server.close()`), flush in-flight requests and telemetry within a bounded timeout (for example `15s`), close DB pools, and exit `0`.
+3. **Use Exec-Form Container Entrypoints Under a Non-Root User:** Container images MUST declare a non-root `USER` and exec-form `ENTRYPOINT ["node", "dist/..."]` (MUST NOT use shell-form `npm start`) so PID 1 receives OS signals directly.
 
 ## DO and DON'T Examples
 

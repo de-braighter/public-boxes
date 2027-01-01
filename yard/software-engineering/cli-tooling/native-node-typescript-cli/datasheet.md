@@ -2,7 +2,12 @@
 id: concept-native-node-typescript-cli
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "src/cli/**"
 summary: >-
   Zero-build Node >= 22.18 TypeScript CLI pattern using rewriteRelativeImportExtensions,
@@ -59,9 +64,9 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Pin Node `>= 22.18` in Both `.node-version` and `package.json`:** Commit a root `.node-version` (`>= 22.18`) and `"engines": { "node": ">=22.18.0" }` so local shells and CI runners match native type-stripping support.
-2. **Enable `rewriteRelativeImportExtensions: true`:** Configure `tsconfig.json` with `"module": "NodeNext"`, `"moduleResolution": "NodeNext"`, and `"rewriteRelativeImportExtensions": true`, and write explicit `.ts` extensions on relative imports.
-3. **Never Add Third-Party TypeScript Runtime Loaders:** Invoke `node src/cli/index.ts` directly in `package.json` scripts; NEVER add `tsx`, `ts-node`, or `babel-node`.
+1. **Pin Node `>= 22.18` in Both `.node-version` and `package.json`:** Repositories MUST commit a root `.node-version` (`>= 22.18`) and `"engines": { "node": ">=22.18.0" }` so local shells and CI runners match native type-stripping support.
+2. **Enable `rewriteRelativeImportExtensions: true`:** Repositories MUST configure `tsconfig.json` with `"module": "NodeNext"`, `"moduleResolution": "NodeNext"`, and `"rewriteRelativeImportExtensions": true`, and write explicit `.ts` extensions on relative imports.
+3. **Never Add Third-Party TypeScript Runtime Loaders:** Scripts MUST invoke `node src/cli/index.ts` directly in `package.json` and MUST NOT add `tsx`, `ts-node`, or `babel-node`.
 4. **Accept `--*-file` Flags for Multiline Payloads:** Any CLI flag accepting Markdown, commit/PR bodies, or structured prose MUST offer a `--<flag>-file <utf8-path>` counterpart and stage outbound subprocess files inside `fs.mkdtemp(path.join(os.tmpdir(), ...))` cleaned up in `finally`.
 5. **Keep `src/cli/**` Thin With Deterministic Exit Codes:** CLI entrypoints MUST delegate domain work to `src/core/**`, write actionable failure summaries to `stderr`, and exit with code `1` on validation or operational errors.
 

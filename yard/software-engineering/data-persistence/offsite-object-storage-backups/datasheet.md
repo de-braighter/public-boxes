@@ -2,7 +2,12 @@
 id: concept-offsite-object-storage-backups
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,docs/deploy}/**"
 summary: >-
   Nightly off-site PostgreSQL backups to OpenStack Swift object storage with a
@@ -59,11 +64,11 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Dump With a Read-Only Role:** Run `pg_dump` as a dedicated login role with `pg_read_all_data` and `BYPASSRLS`, never as a superuser and never as an application role.
-2. **Scope the Storage Credential:** Use a dedicated application credential limited to the backup container (via Keystone `access_rules`, or on Ceph RGW via a `reader`-only role, container ACLs, and an unshared `X-History-Location` container). Verify empirically that the host credential gets `403` on other containers and cannot destroy archived copies.
-3. **Expire on the Server:** Set `X-Delete-After` on every upload instead of deleting old objects from the host.
-4. **Verify Every Upload:** Read each object back, compare its SHA-256 with the local dump, and fail the job on any mismatch.
-5. **Keep Secrets Out of Arguments:** Pass the credential secret through a root-owned environment file, never on the command line.
+1. **Dump With a Read-Only Role:** Jobs MUST run `pg_dump` as a dedicated login role with `pg_read_all_data` and `BYPASSRLS`, MUST NOT run as a superuser, and MUST NOT reuse an application write role.
+2. **Scope the Storage Credential:** Deployments MUST use a dedicated application credential limited to the backup container (via Keystone `access_rules`, or on Ceph RGW via a `reader`-only role, container ACLs, and an unshared `X-History-Location` container) and MUST verify empirically that the host credential receives `403` on other containers and cannot destroy archived copies.
+3. **Expire on the Server:** Uploads MUST set `X-Delete-After` on every object instead of deleting old objects from the host.
+4. **Verify Every Upload:** Jobs MUST read each uploaded object back, compare its SHA-256 digest with the local dump, and fail the run on any mismatch.
+5. **Keep Secrets Out of Arguments:** Operators MUST pass the credential secret through a root-owned environment file (`files/offsite-backup.env.starter`) and MUST NOT pass secrets on the command line.
 
 ## DO and DON'T Examples
 

@@ -2,7 +2,12 @@
 id: concept-oidc-browser-sign-in
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{backend,frontend}/**"
 summary: >-
   Sign-in with OpenID Connect for a Spring Boot backend and its Angular page:
@@ -29,7 +34,7 @@ cost:
   complexity: 3
   setup_effort: 2
   operational_overhead: 2
-  token_footprint: 1
+  token_footprint: 2
 constraints:
   allowed_stacks:
     - java-spring

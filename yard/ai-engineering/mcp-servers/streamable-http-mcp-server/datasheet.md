@@ -2,8 +2,12 @@
 id: concept-streamable-http-mcp-server
 type: concept
 status: active
-version: "1.2.0"
+version: "1.2.1"
 releases:
+  - version: "1.2.1"
+    from_version: "1.2.0"
+    policy: optional
+    tier: no-op
   - version: "1.2.0"
     from_version: "1.1.0"
     policy: optional
@@ -68,11 +72,11 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Use Stateless `StreamableHTTPServerTransport` Per Request:** Instantiate `new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })` per `/mcp` request on stateless advisor servers and close both transport and server handle cleanly when the HTTP response closes.
+1. **Use Stateless `StreamableHTTPServerTransport` Per Request:** Stateless advisor servers MUST instantiate `new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })` per `/mcp` request and close both transport and server handle cleanly when the HTTP response closes.
 2. **Preserve Read-Only Purity Inside `src/mcp/**`:** HTTP MCP adapter modules under `src/mcp/**` MUST NOT perform direct filesystem writes or spawn child processes; emit visitor analytics exclusively through an injected observer callback handled in `src/core/**` or `src/cli/**`.
-3. **Expose Lightweight `/healthz` and Optional Read-Only `/showroom` Routes:** Respond `200 OK` (`{"status":"ok"}`) on `GET /healthz` for container readiness checks, optionally serve read-only CSP-hardened HTML catalog views on `GET /` and `GET /showroom` (with optional `--protect-showroom` customer auth and CRM `?customer=<id>` assortment filtering), and return `404` JSON on unknown routes.
-4. **Describe Every Zod Input and Set `readOnlyHint: true`:** Share the same Zod `.describe(...)` parameter schemas and `{ readOnlyHint: true, destructiveHint: false, openWorldHint: false }` annotations across `stdio` and `Streamable HTTP` transports.
-5. **Enforce SHA-256 Customer-Bound Bearer Authentication on Multi-Tenant Deployments:** When serving curated CRM assortments or binding non-loopback network interfaces, verify `Authorization: Bearer <token>` using timing-safe SHA-256 comparison against registered customer digests, reject missing/invalid tokens with `401` and mismatched `X-SpecYard-Customer` headers with `403`, and permit unauthenticated mode strictly on loopback (`127.0.0.1` / `::1`) via an explicit opt-in flag.
+3. **Expose Lightweight `/healthz` and Optional Read-Only `/showroom` Routes:** HTTP servers MUST respond `200 OK` (`{"status":"ok"}`) on `GET /healthz` for container readiness checks, MAY serve read-only CSP-hardened HTML catalog views on `GET /` and `GET /showroom` (with optional `--protect-showroom` customer auth and CRM `?customer=<id>` assortment filtering), and MUST return `404` JSON on unknown routes.
+4. **Describe Every Zod Input and Set `readOnlyHint: true`:** Servers MUST share the same Zod `.describe(...)` parameter schemas and `{ readOnlyHint: true, destructiveHint: false, openWorldHint: false }` annotations across `stdio` and `Streamable HTTP` transports.
+5. **Enforce SHA-256 Customer-Bound Bearer Authentication on Multi-Tenant Deployments:** When serving curated CRM assortments or binding non-loopback network interfaces, servers MUST verify `Authorization: Bearer <token>` using timing-safe SHA-256 comparison against registered customer digests, reject missing/invalid tokens with `401` and mismatched `X-SpecYard-Customer` headers with `403`, and permit unauthenticated mode strictly on loopback (`127.0.0.1` / `::1`) via an explicit opt-in flag.
 
 ## DO and DON'T Examples
 

@@ -29,6 +29,7 @@ Every specialist shop in `yard/` MUST display a standardized storefront sign (`s
 - [Cost Rating Scale](#cost-rating-scale)
 - [Mandatory Datasheet Sections](#mandatory-datasheet-sections)
 - [Companion-Skill and Box-Contents Contract](#companion-skill-and-box-contents-contract)
+- [Product Box Entropy Gate Thresholds](#product-box-entropy-gate-thresholds)
 - [Dual-Audience Product Brochure Contract (`brochure.md`)](#dual-audience-product-brochure-contract-brochuremd)
 
 ## Two-Level Sector and Shop Naming Laws
@@ -127,6 +128,18 @@ The Markdown body of every standalone `architecture` or `concept` item MUST incl
 1. **Procedural Complexity Rule:** Whenever a Product Box defines a multi-step operational workflow prone to shell interpolation, formatting, or ordering errors (for example, opening phase-isolated pull requests, squash-merging with preflight checks, scaffolding multi-file packages, or onboarding GitOps CRM customer assortments), the Product Box SHOULD bundle a four-tier-verified companion skill under `skills/<skill-name>/` and/or starter modules under `files/`.
 2. **Storefront Box-Contents Visibility:** SpecYard MCP storefront tools (`get_catalog`, `enter_shop`, `compare_items`) automatically expose `bundled_skills` and `bundled_files` on every item's price tag so customers and AI advisors can favor tool-assisted boxes over prose-only instructions.
 3. **Mandatory Skill Delegation in Datasheets:** When a Product Box bundles one or more companion skills under `skills/<skill-name>/`, its `## Mandatory Agent Rules` section MUST explicitly name each companion skill and instruct agents to execute the governed workflow through that skill (starting with `--dry-run` for state-mutating operations) rather than improvising ad-hoc shell commands.
+
+## Product Box Entropy Gate Thresholds
+
+Every local `status: active` standalone Product Box (`extends` overrides and `status: draft` Special Orders excluded) MUST satisfy five entropy-reduction thresholds enforced by `specyard validate`:
+
+| Threshold Rule | Applicability | Normative Gate (`MUST`) |
+| :--- | :--- | :--- |
+| `box-entropy-normative-rules` & `box-entropy-rfc2119-keywords` | All `active` boxes | Declare `>= 3` numbered rules in `## Mandatory Agent Rules`, `>= 1` `### DO` / `### DON'T` pair, and explicit uppercase RFC 2119 keywords (`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`) in `100%` of numbered rules |
+| `box-entropy-exclusion-density` | All `active` boxes | Achieve exclusion density `rho_rule >= 5.0` per `1,000` datasheet tokens when `D0 < 2`, or `rho_rule >= 4.0` per `1,000` datasheet tokens when `D0 = 2` |
+| `box-entropy-honest-token-footprint` | All `active` boxes | Declare `cost.token_footprint` without under-declaring estimated datasheet tokens (`1 <= 800`, `2 <= 1,200`, `3 <= 1,600`, `4 <= 2,200`, `5 > 2,200`) |
+| `box-entropy-zero-bit-offload` | All `active` boxes | Reach `D0 >= 1` by bundling starter `files/`, typed `parameters` or `allowed_packages`, executable `scripts/` or `checks/`, or a static scanner |
+| `box-entropy-verification-pump` | Role-based | Skill-bundling boxes MUST reach `D0 = 2` and `V_pump = L3` (`evals/`); `mandatory_purchases` and `agent-security` / `security-boundaries` boxes MUST reach `V_pump >= L2`; conceptual boxes MAY remain `L0` without dummy scanners |
 
 ## Dual-Audience Product Brochure Contract (`brochure.md`)
 

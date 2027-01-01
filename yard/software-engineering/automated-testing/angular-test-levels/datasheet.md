@@ -2,7 +2,12 @@
 id: concept-angular-test-levels
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,e2e}/**/*.spec.ts"
 summary: >-
   Page tests with Vitest, a few journeys in a real browser against the real
@@ -90,7 +95,7 @@ tools/check-test-rules.mjs           # no skipped test, no .only, no fixed wait
 5. **Do Not Claim Conformance:** A clean scan MUST NOT be called proof of WCAG conformance.
 6. **Never Switch Off:** Agents MUST NOT use `skip`, `fixme`, `todo` or `only`, delete a failing test, or raise `retries` to make a run pass. `npm run check:tests` MUST run in CI.
 7. **Wait for a Condition:** Tests MUST wait with `await expect(...)`. `waitForTimeout` and `setTimeout` MUST NOT stand in a test.
-8. **Pin the Versions:** The starter was run with `@playwright/test` 1.66.1 and `@axe-core/playwright` 4.14.1.
+8. **Pin the Versions:** Projects SHOULD pin `@playwright/test` (verified with `1.66.1`) and `@axe-core/playwright` (verified with `4.14.1`) rather than floating version ranges.
 
 ## DO and DON'T Examples
 

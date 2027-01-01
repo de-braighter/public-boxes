@@ -2,8 +2,12 @@
 id: concept-readable-code-and-naming
 type: concept
 status: active
-version: "1.1.0"
+version: "1.1.1"
 releases:
+  - version: "1.1.1"
+    from_version: "1.1.0"
+    policy: optional
+    tier: no-op
   - version: "1.1.0"
     from_version: "1.0.0"
     policy: optional
@@ -85,7 +89,7 @@ flowchart LR
 2. **Zero Noise Affixes or Screaming Acronyms:** Identifiers MUST NOT use vacuous suffixes/prefixes (`*Helper`, `*Util`, `*Utils`, `*Manager`, `*Object`, Hungarian `I*` interfaces) and MUST case acronyms as ordinary words (`McpServer`, `AstIssue`, `YamlSyntax`).
 3. **Maximum `3` Positional Parameters:** Functions and methods MUST declare at most `3` positional parameters and MUST NOT accept raw boolean behavior flags; pass a named options object instead.
 4. **Maximum `3` Control-Flow Nesting Levels:** Functions MUST exit early via guard clauses so nested `if` / `for` / `while` / `switch` / `try` blocks never exceed depth `3`.
-5. **Comments State *Why*, Never *What*:** Do not write narrative comments restating syntax; extract an intention-revealing helper function instead, reserving comments for non-obvious invariants or external protocol constraints.
+5. **Comments State *Why*, Never *What*:** Authors MUST NOT write narrative comments restating syntax; extract an intention-revealing function instead, reserving comments for non-obvious invariants or external protocol constraints.
 
 ## DO and DON'T Examples
 
