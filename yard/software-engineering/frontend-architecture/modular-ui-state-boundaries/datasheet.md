@@ -2,7 +2,12 @@
 id: concept-modular-ui-state-boundaries
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,app,web,ui}/**"
 summary: >-
   Unidirectional frontend feature boundary separating pure view-model state
@@ -56,10 +61,10 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Model Async UI State as Discriminated Unions:** Never combine independent `isLoading`, `isError`, and `data` booleans that permit impossible states; represent async view lifecycle explicitly as `{ status: "idle" | "loading" | "loaded" | "failed" }` discriminated unions.
+1. **Model Async UI State as Discriminated Unions:** State models MUST NOT combine independent `isLoading`, `isError`, and `data` booleans that permit impossible states; represent async view lifecycle explicitly as `{ status: "idle" | "loading" | "loaded" | "failed" }` discriminated unions.
 2. **Ban Direct `fetch` and Storage Mutation Inside Presentational Views:** Presentational UI components MUST render props/view-models and emit user intent callbacks only; place `fetch`, WebSocket, and `localStorage` calls in dedicated boundary adapters.
-3. **Keep Derived Filtering, Sorting, and Formatting Pure:** Implement search filtering, sorting, pagination, and currency/date presentation as pure deterministic selector functions taking `(state, filterCriteria)` so they execute under fast unit tests.
-4. **Co-Locate Feature State, Selectors, and View Under One Feature Folder:** Organize frontend code by business feature (`features/<feature-name>/`) rather than global technical dump folders (`components/` with 200 unrelated files), and prevent cross-feature private state imports.
+3. **Keep Derived Filtering, Sorting, and Formatting Pure:** Selectors MUST implement search filtering, sorting, pagination, and currency/date presentation as pure deterministic functions taking `(state, filterCriteria)` so they execute under fast unit tests.
+4. **Co-Locate Feature State, Selectors, and View Under One Feature Folder:** Frontend code SHOULD organize modules by business feature (`features/<feature-name>/`) rather than global technical dump folders (`components/` with 200 unrelated files), and MUST NOT import cross-feature private state.
 
 ## DO and DON'T Examples
 

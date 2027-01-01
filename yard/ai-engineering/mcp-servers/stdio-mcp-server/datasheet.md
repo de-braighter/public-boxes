@@ -2,7 +2,12 @@
 id: concept-stdio-mcp-server
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "src/mcp/**"
 summary: >-
   Thin read-only stdio MCP server pattern authorizing @modelcontextprotocol/sdk,
@@ -63,8 +68,8 @@ flowchart LR
 1. **Reserve `stdout` Exclusively for JSON-RPC:** Modules under `src/mcp/**` MUST NEVER invoke `console.log`, `console.info`, `console.debug`, `console.dir`, `console.table`, or `process.stdout.write`. Write operational diagnostics exclusively to `process.stderr.write` (or `console.error`).
 2. **Keep `src/mcp/**` a Thin Transport Adapter:** MCP server modules MUST delegate business logic, parsing, and validation to `src/core/**` functions rather than duplicating domain logic inside tool callbacks.
 3. **Describe Every Tool Input Parameter With Zod:** Every Zod property in an MCP tool parameter schema MUST chain `.describe(...)` so LLM hosts understand parameter semantics without guessing, and every read-only tool MUST pass `{ readOnlyHint: true, destructiveHint: false, openWorldHint: false }`.
-4. **Design Progressive Disclosure Cascades:** Expose compact triage/index tools first and fetch full Markdown/code payloads by ID in dedicated detail tools.
-5. **Emit Workspace-Relative `cwd` in Nested Plugin Configs:** When mounting a stdio MCP server from a nested plugin directory (such as `.agents/plugins/<name>/mcp_config.json`), emit a POSIX relative `cwd` pointing back to the workspace root so relative entrypoints and manifests resolve identically across hosts.
+4. **Design Progressive Disclosure Cascades:** Servers SHOULD expose compact triage/index tools first and fetch full Markdown/code payloads by ID in dedicated detail tools.
+5. **Emit Workspace-Relative `cwd` in Nested Plugin Configs:** When mounting a stdio MCP server from a nested plugin directory (such as `.agents/plugins/<name>/mcp_config.json`), compilers MUST emit a POSIX relative `cwd` pointing back to the workspace root so relative entrypoints and manifests resolve identically across hosts.
 
 ## DO and DON'T Examples
 

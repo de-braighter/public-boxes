@@ -2,7 +2,12 @@
 id: concept-zero-trust-api-auth
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,api}/**"
 summary: >-
   Deny-by-default API authentication and object-level authorization standard
@@ -62,10 +67,10 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Enforce Deny-by-Default Route Authentication:** Require authenticated principal resolution on every route unless explicitly allowlisted as a public probe (`/healthz`) or signature-verified webhook.
-2. **Pin Token Algorithms, Issuer, and Audience:** Verify `iss`, `aud`, `exp`, and an explicit asymmetric algorithm allowlist (such as `RS256` or `ES256`); NEVER trust unverified JWT payloads or accept `alg: "none"`.
-3. **Never Trust Client-Supplied Tenant or User IDs Over Token Claims:** Derive `actorId` and `tenantId` from the verified authentication token, or assert equality/admin permission before reading or mutating any target record.
-4. **Scope Data Queries by Tenant Ownership:** Include `tenant_id` (or owner predicate) directly inside database lookup/mutation clauses so cross-tenant IDs fail closed (`404` or `403`).
+1. **Enforce Deny-by-Default Route Authentication:** Routers MUST require authenticated principal resolution on every route unless explicitly allowlisted as a public probe (`/healthz`) or signature-verified webhook.
+2. **Pin Token Algorithms, Issuer, and Audience:** Token verifiers MUST verify `iss`, `aud`, `exp`, and an explicit asymmetric algorithm allowlist (such as `RS256` or `ES256`), and MUST NOT trust unverified JWT payloads or accept `alg: "none"`.
+3. **Never Trust Client-Supplied Tenant or User IDs Over Token Claims:** Handlers MUST derive `actorId` and `tenantId` from the verified authentication token, or assert equality/admin permission before reading or mutating any target record.
+4. **Scope Data Queries by Tenant Ownership:** Queries MUST include `tenant_id` (or owner predicate) directly inside database lookup/mutation clauses so cross-tenant IDs fail closed (`404` or `403`).
 
 ## DO and DON'T Examples
 

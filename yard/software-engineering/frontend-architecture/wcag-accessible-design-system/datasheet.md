@@ -2,7 +2,12 @@
 id: concept-wcag-accessible-design-system
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,app,web,ui}/**"
 summary: >-
   WCAG 2.2 AA accessibility contract and semantic CSS custom-property design
@@ -62,9 +67,9 @@ flowchart LR
 ## Mandatory Agent Rules
 
 1. **Use Native HTML5 Interactive Elements Over Generic `<div>`/`<span>`:** Clickable actions MUST use `<button type="button">` (or `<a href="...">` for navigation), form inputs MUST bind an explicit `<label for="...">` (or `aria-label`), and page layouts MUST declare semantic landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`).
-2. **Preserve Visible `:focus-visible` Keyboard Rings and Logical Tab Order:** Never write `outline: none` without providing a high-contrast `:focus-visible` replacement ring (`>= 3:1` contrast), and never set positive `tabindex` values (`tabindex > 0`).
-3. **Meet WCAG 2.2 AA Contrast and Non-Color Status Signaling:** Maintain `>= 4.5:1` contrast for normal text (`>= 3:1` for large text and active UI borders) and pair color status badges with explicit text labels or icons so color-blind users never rely on hue alone.
-4. **Consume Semantic CSS Custom Properties and Honor `prefers-reduced-motion`:** Reference semantic design tokens (`var(--surface-primary)`, `var(--space-4)`) rather than scattered magic hex literals across component rules, and disable non-essential animations inside `@media (prefers-reduced-motion: reduce)`.
+2. **Preserve Visible `:focus-visible` Keyboard Rings and Logical Tab Order:** Stylesheets MUST NOT write `outline: none` without providing a high-contrast `:focus-visible` replacement ring (`>= 3:1` contrast), and templates MUST NOT set positive `tabindex` values (`tabindex > 0`).
+3. **Meet WCAG 2.2 AA Contrast and Non-Color Status Signaling:** Interfaces MUST maintain `>= 4.5:1` contrast for normal text (`>= 3:1` for large text and active UI borders) and pair color status badges with explicit text labels or icons so color-blind users never rely on hue alone.
+4. **Consume Semantic CSS Custom Properties and Honor `prefers-reduced-motion`:** Component rules SHOULD reference semantic design tokens (`var(--surface-primary)`, `var(--space-4)`) rather than scattered magic hex literals, and MUST disable non-essential animations inside `@media (prefers-reduced-motion: reduce)`.
 
 ## DO and DON'T Examples
 

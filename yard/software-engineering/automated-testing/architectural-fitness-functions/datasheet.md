@@ -2,8 +2,12 @@
 id: concept-architectural-fitness-functions
 type: concept
 status: active
-version: "1.2.0"
+version: "1.2.1"
 releases:
+  - version: "1.2.1"
+    from_version: "1.2.0"
+    policy: optional
+    tier: no-op
   - version: "1.2.0"
     from_version: "1.1.0"
     policy: optional
@@ -74,7 +78,7 @@ flowchart LR
 1. **Enforce Inward-Only Architectural Boundaries:**
    - Repositories adopting `arch-shared-core-adapters` MUST NEVER import outer transport directories (`src/cli/**`, `src/mcp/**`, `src/http/**`) from `src/core/**`.
    - Repositories adopting `arch-ports-and-adapters` (either `src/{domain,port,adapter}/**` or modular `src/modules/{context}/{domain,port,adapter}/**`) MUST enforce `adapter -> port <- domain/service -> domain/model`, zero `adapter/in <-> adapter/out` shortcuts, and zero infrastructure SDK or `process.env` leaks inside `domain/` and `port/`.
-2. **Enforce Explicit Module Size Budgets:** Maintain an executable fitness check asserting every production source module stays at or below `250` lines.
+2. **Enforce Explicit Module Size Budgets:** Repositories MUST maintain an executable fitness check asserting every production source module stays at or below `250` lines.
 3. **Assert Zero Drift on Derived Artifacts:** Any repository generating schemas, compiled agent instructions, or indexes MUST assert in tests that freshly compiled outputs equal committed disk files byte-for-byte.
 4. **Dogfood Repository Contracts Against Self:** Whenever a repository defines static validators or schema rules, at least one fitness test MUST run the full validator suite against the repository's own committed workspace.
 

@@ -2,7 +2,12 @@
 id: concept-pii-redaction-and-retention
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{src,db}/**"
 summary: >-
   Privacy-by-design PII field classification, deterministic log/telemetry
@@ -61,10 +66,10 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Never Log Raw Request Bodies or Domain Entities Unredacted:** Pass structured log metadata through a deterministic PII redactor or explicit non-PII allowlist before emitting to `stdout`, `stderr`, traces, or error trackers.
-2. **Correlate Logs With Opaque Pseudonymous IDs:** Reference users and customers in logs, URLs, and analytics events exclusively via opaque internal UUIDs/ULIDs — never place emails, phone numbers, or national IDs in URL query strings or metric labels.
+1. **Never Log Raw Request Bodies or Domain Entities Unredacted:** Loggers MUST pass structured metadata through a deterministic PII redactor or explicit non-PII allowlist before emitting to `stdout`, `stderr`, traces, or error trackers.
+2. **Correlate Logs With Opaque Pseudonymous IDs:** Systems MUST reference users and customers in logs, URLs, and analytics events exclusively via opaque internal UUIDs/ULIDs and MUST NOT place emails, phone numbers, or national IDs in URL query strings or metric labels.
 3. **Declare Explicit Retention Horizons and Erasure Paths:** Every table or bucket storing personal data MUST document its retention TTL and support deterministic subject erasure or cryptographic anonymization without breaking referential integrity.
-4. **Separate Credentials and High-Sensitivity PII From General Columns:** Never store plaintext passwords, payment card PANs, or unmasked secrets alongside general profile rows.
+4. **Separate Credentials and High-Sensitivity PII From General Columns:** Schemas MUST NOT store plaintext passwords, payment card PANs, or unmasked secrets alongside general profile rows.
 
 ## DO and DON'T Examples
 

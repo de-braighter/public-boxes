@@ -2,7 +2,12 @@
 id: concept-openapi-contract-first
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "{api,openapi,src}/**"
 summary: >-
   Contract-first OpenAPI 3.1 HTTP API standard enforcing RFC 9457 Problem Details
@@ -61,10 +66,10 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Author or Update `openapi.yaml` Before Implementing Route Handlers:** Define every path, status code, request schema, and response schema in OpenAPI 3.1 with explicit `operationId` and property descriptions.
-2. **Return RFC 9457 `application/problem+json` on All `4xx`/`5xx` Errors:** Include `type`, `title`, `status`, `detail`, and request `instance` (or `trace_id`) — never leak raw stack traces or internal SQL errors.
-3. **Paginate Collections With Opaque Cursors (`cursor` + `limit`):** Bound `limit` with an explicit server maximum (for example `<= 100`) and avoid unbounded list responses or slow `OFFSET` pagination on high-cardinality tables.
-4. **Support `Idempotency-Key` on Non-Idempotent Mutations:** Require or honor `Idempotency-Key` on payment, order, or provisioning `POST` operations so client network retries never duplicate side effects.
+1. **Author or Update `openapi.yaml` Before Implementing Route Handlers:** Teams MUST define every path, status code, request schema, and response schema in OpenAPI 3.1 with explicit `operationId` and property descriptions before writing route handlers.
+2. **Return RFC 9457 `application/problem+json` on All `4xx`/`5xx` Errors:** Error responses MUST include `type`, `title`, `status`, `detail`, and request `instance` (or `trace_id`), and MUST NOT leak raw stack traces or internal SQL errors.
+3. **Paginate Collections With Opaque Cursors (`cursor` + `limit`):** Collection endpoints MUST bound `limit` with an explicit server maximum (for example `<= 100`) and MUST NOT expose unbounded list responses or slow `OFFSET` pagination on high-cardinality tables.
+4. **Support `Idempotency-Key` on Non-Idempotent Mutations:** Payment, order, or provisioning `POST` operations MUST require or honor `Idempotency-Key` so client network retries never duplicate side effects.
 
 ## DO and DON'T Examples
 

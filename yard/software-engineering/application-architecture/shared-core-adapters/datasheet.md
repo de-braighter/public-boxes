@@ -2,8 +2,12 @@
 id: arch-shared-core-adapters
 type: architecture
 status: active
-version: "1.1.0"
+version: "1.1.1"
 releases:
+  - version: "1.1.1"
+    from_version: "1.1.0"
+    policy: optional
+    tier: no-op
   - version: "1.1.0"
     from_version: "1.0.0"
     policy: optional

@@ -2,7 +2,12 @@
 id: concept-design-notes-workflow
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "docs/design-notes/**"
 summary: >-
   Replaces multi-PR specification bureaucracy with a lightweight DN-0001
@@ -72,7 +77,7 @@ tools/checks/concept-design-notes-workflow/
 
 1. **Consult `DN-0000` and `DN-0001` First:** Before touching cross-module boundaries, public APIs, persisted database/manifest schemas, or security gates, agents MUST read `docs/design-notes/DN-0000-index.md` and `DN-0001`. Do not decide from memory.
 2. **Skip Ceremony on Localized Work:** When `DN-0001` classifies a change as localized (bugfix, internal refactor, routine test, or existing pattern), agents MUST proceed directly to implementation without inventing boilerplate Design Notes.
-3. **Markdown-Only `designer` Drafts:** When a new Design Note is required, invoke `design-note-draft` (and the `designer` subagent rubric) to allocate the next `DN-NNNN` number, draft concrete Context, Decision, and Consequences sections without `TBD` placeholders, and ask human approval before adopting architectural direction.
+3. **Markdown-Only `designer` Drafts:** When a new Design Note is required, agents MUST invoke `design-note-draft` (and the `designer` subagent rubric) to allocate the next `DN-NNNN` number, draft concrete Context, Decision, and Consequences sections without `TBD` placeholders, and ask human approval before adopting architectural direction.
 4. **Trace Load-Bearing Contracts:** Pull requests implementing a Design Note MUST cite its `DN-NNNN` identifier in the PR rationale body.
 
 ## DO and DON'T Examples

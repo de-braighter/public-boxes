@@ -2,7 +2,12 @@
 id: concept-ubiquitous-language-glossary
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "**/*"
 summary: >-
   Domain-Driven Ubiquitous Language glossary pattern enforcing one canonical term
@@ -61,10 +66,10 @@ flowchart LR
 
 ## Mandatory Agent Rules
 
-1. **Maintain One Canonical Term Per Domain Concept:** Declare every core domain entity in `yardmaster/glossary.yaml` in lowercase `kebab-case` (`term`, `definition`, `forbidden_synonyms`) and reuse those exact words across prose and code.
-2. **Project Canonical Words Consistently Across Casing Surfaces:** Render canonical glossary terms in `kebab-case` for IDs, directories, and filenames, `PascalCase` for types/classes, `camelCase` (`snake_case` in Python/Rust) for variables/functions, and `UPPER_SNAKE_CASE` for constants.
-3. **Never Invent Parallel Aliases for Governed Terms:** Before naming a new specification, module, class, or variable, inspect the active glossary returned by `get_repo_rules` and NEVER use any listed `forbidden_synonyms` entry.
-4. **Use Compound Synonyms to Avoid False Positives:** Express `forbidden_synonyms` as specific domain aliases (for example, `customer-basket` or `invoice-slip`) rather than everyday English prepositions or verbs.
+1. **Maintain One Canonical Term Per Domain Concept:** Workbenches MUST declare every core domain entity in `yardmaster/glossary.yaml` in lowercase `kebab-case` (`term`, `definition`, `forbidden_synonyms`) and reuse those exact words across prose and code.
+2. **Project Canonical Words Consistently Across Casing Surfaces:** Authors MUST render canonical glossary terms in `kebab-case` for IDs, directories, and filenames, `PascalCase` for types/classes, `camelCase` (`snake_case` in Python/Rust) for variables/functions, and `UPPER_SNAKE_CASE` for constants.
+3. **Never Invent Parallel Aliases for Governed Terms:** Before naming a new specification, module, class, or variable, agents MUST inspect the active glossary returned by `get_repo_rules` and MUST NOT use any listed `forbidden_synonyms` entry.
+4. **Use Compound Synonyms to Avoid False Positives:** Authors SHOULD express `forbidden_synonyms` as specific domain aliases (for example, `customer-basket` or `invoice-slip`) rather than everyday English prepositions or verbs.
 
 ## DO and DON'T Examples
 
