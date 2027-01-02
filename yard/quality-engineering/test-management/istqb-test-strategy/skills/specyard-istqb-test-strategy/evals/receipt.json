@@ -1,7 +1,7 @@
 {
   "skill_name": "specyard-istqb-test-strategy",
-  "box_version": "1.0.0",
-  "sha256": "1529ca3489ac1fe7c91f7ab8c48b8f3e8c1a7fd82ecb8e476a552916552a10a7",
+  "box_version": "1.0.1",
+  "sha256": "cfce47e661c185380fa27b14261bea90e8d865930aeb45b6354cedc01039e8cb",
   "tests_passed": 1,
   "scenarios_passed": 1
 }

@@ -1,0 +1,9 @@
+mutates_state: true
+should_trigger:
+  - "submit a status: draft special-order Product Box for webhook HMAC verification"
+  - "propose a missing closed-world concept in yard/software-engineering/delivery-governance"
+  - "run specyard-special-order in dry-run mode to request a new Yard pattern"
+should_not_trigger:
+  - "squash merge the open GitHub pull request onto main"
+  - "compare specialist shop items in the MCP catalog"
+  - "generate an ISTQB Test Manual for this repository"

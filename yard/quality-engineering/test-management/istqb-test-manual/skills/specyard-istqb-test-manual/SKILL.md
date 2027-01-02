@@ -30,4 +30,4 @@ Extracts concrete `package.json` scripts, Node/Docker prerequisites, E2E scenari
 
 ## Verification
 
-- Confirm JSON output reports `"ok": true` and `"mode": "confirmed"`, and run `npx specyard validate` to verify all five ISTQB operational H2 sections, relative links, and zero placeholders.
+- Confirm JSON output reports `"ok": true` and `"mode": "confirmed"`, and run `npx @de-braighter/specyard validate` to verify all five ISTQB operational H2 sections, relative links, and zero placeholders.

@@ -30,4 +30,4 @@ Extracts active project briefs, blueprints, repositories, and test suites to syn
 
 ## Verification
 
-- Confirm JSON output reports `"ok": true` and `"mode": "confirmed"`, and run `npx specyard validate` to verify all seven ISTQB H2 sections, link integrity, and zero placeholders.
+- Confirm JSON output reports `"ok": true` and `"mode": "confirmed"`, and run `npx @de-braighter/specyard validate` to verify all seven ISTQB H2 sections, link integrity, and zero placeholders.

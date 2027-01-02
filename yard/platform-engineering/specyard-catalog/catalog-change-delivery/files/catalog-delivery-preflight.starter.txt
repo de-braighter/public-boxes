@@ -1,0 +1,4 @@
+# SpecYard catalog change delivery preflight checklist
+# 1. Regenerate derived artifacts: npm run build && npm run compile
+# 2. Run local validation and touched tests: npm run validate && npm run check-publish
+# 3. If a public box changed, inspect: node dist/cli/index.js export-public-yard /tmp/public-yard

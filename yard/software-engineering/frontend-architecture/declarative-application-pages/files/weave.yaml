@@ -1,0 +1,9 @@
+openapi: openapi.yaml
+ui: ui.yaml
+
+resources:
+  /customers: {}
+  /repairs:
+    state: status
+    actions:
+      finish: { from: OPEN, to: DONE }

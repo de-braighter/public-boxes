@@ -30,4 +30,4 @@ Scaffolds a complete six-file cross-agent skill package (`SKILL.md`, `README.md`
 
 ## Verification
 
-- Run `npx specyard eval-skill . <skill-name>` and `npx specyard validate` to confirm Tier-1 tests, Tier-2 dual-doc lint, Tier-3 triggers, and Tier-4 sandbox scenarios pass with a fresh `evals/receipt.json`.
+- Run `npx @de-braighter/specyard eval-skill . <skill-name>` and `npx @de-braighter/specyard validate` to confirm Tier-1 tests, Tier-2 dual-doc lint, Tier-3 triggers, and Tier-4 sandbox scenarios pass with a fresh `evals/receipt.json`.
