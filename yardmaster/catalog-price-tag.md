@@ -100,7 +100,7 @@ In addition to the base fields in [AI-First Markdown Authoring Rules](./markdown
 
 ## Private and Public Boxes
 
-`yard/catalog.yaml` states what a yard offers beyond its boxes: `public_boxes`, `internal_words` and `bundles`.
+`yard/catalog.yaml` states what a yard offers beyond its boxes: `public_boxes`, `internal_word_hashes` and `bundles`.
 
 1. **Private by Default:** A box is private unless `public_boxes` lists its id. A yard without `catalog.yaml` holds private boxes only.
 2. **Public Stands on Public:** A public box MUST NOT require or extend a private box, and another public box MUST provide each capability that it requires.
@@ -108,7 +108,7 @@ In addition to the base fields in [AI-First Markdown Authoring Rules](./markdown
 4. **One Yard per Customer:** Private boxes of two customers MUST NOT lie in one yard, since every reader of a yard sees all of it.
 5. **Publish Check:** A public package MUST NOT hold a private box. `specyard check-publish` refuses it, and npm runs it before every `npm publish`.
 6. **Bundles:** Each yard names its own starter bundles. A bundle MAY name boxes of an earlier yard.
-7. **Export:** `specyard export-public-yard <folder>` writes the public boxes only. A public box MUST NOT name a private box or a word of `internal_words`. A shop sign MAY lead to a private box in a list item of its own, which the export leaves out.
+7. **Export:** `specyard export-public-yard <folder>` writes the public boxes only. A public box MUST NOT name a private box or a word whose SHA-256 stands in `internal_word_hashes`. A shop sign MAY lead to a private box in a list item of its own, which the export leaves out.
 
 ## Cost Rating Scale
 
