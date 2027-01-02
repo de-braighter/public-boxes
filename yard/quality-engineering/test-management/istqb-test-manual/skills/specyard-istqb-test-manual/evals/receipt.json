@@ -1,7 +1,7 @@
 {
   "skill_name": "specyard-istqb-test-manual",
-  "box_version": "1.0.0",
-  "sha256": "fe416c96d799dc97d89a2eff33718ba9a6aea195fbaa0ae1758088bafbf9467f",
+  "box_version": "1.0.1",
+  "sha256": "4a368e8d8ea3bbfa4148d05cff5ac92dd89972dfeb14126fa5e67ada567d1a54",
   "tests_passed": 1,
   "scenarios_passed": 1
 }

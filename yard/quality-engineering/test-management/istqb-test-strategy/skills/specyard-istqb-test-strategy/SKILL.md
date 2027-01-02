@@ -29,4 +29,4 @@ Analyzes a concrete repository (`specyard.yaml`, `package.json`, `briefs/`, `tes
 
 ## Verification
 
-- Confirm JSON output reports `"ok": true` and `"mode": "confirmed"`, and run `npx specyard validate` to verify all six ISTQB H2 sections and zero placeholders.
+- Confirm JSON output reports `"ok": true` and `"mode": "confirmed"`, and run `npx @de-braighter/specyard validate` to verify all six ISTQB H2 sections and zero placeholders.

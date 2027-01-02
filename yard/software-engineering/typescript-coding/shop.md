@@ -26,3 +26,4 @@ Welcome to `software-engineering/typescript-coding`. Items in this shop govern h
 
 1. **Runtime Target:** Are you targeting modern Node.js ESM (`>= 22.18`) with strict compiler checks (`strict`, `noUncheckedIndexedAccess`)?
 2. **Complexity Ceiling:** Do modules stay under a strict line ceiling with pure core functions separated from edge I/O?
+3. **Declarative Precondition Guards:** Do boundary parsers, validators, or policy guards repeat multi-line `if (...) { throw new ... }` blocks? Adopt `concept-declarative-guard-clauses` (`@de-braighter/sdk`) for lazy `throwWhen` predicates and type-narrowing `throwUnless` (`asserts condition`) guards.

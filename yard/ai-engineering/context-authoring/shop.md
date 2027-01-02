@@ -29,3 +29,4 @@ Welcome to the specialist shop for **AI-First Context and Domain Vocabulary Auth
 
 1. **Does the repository contain Markdown specs, architecture docs, or runbooks read by AI agents?** Adopt `concept-ai-first-markdown` to enforce YAML frontmatter, RFC 2119 controlled English, `<= 300`-line document caps, TOC navigation, and Mermaid-first diagrams.
 2. **Do multiple humans or AI sessions collaborate on domain models and identifiers?** Adopt `concept-ubiquitous-language-glossary` to maintain a canonical `glossary.yaml` with `forbidden_synonyms` blocked automatically across docs and source code.
+3. **Does this workbench publish a Yard catalog or platform pitch for human leaders, architects, or customers?** Adopt `concept-product-brochure-and-showroom` to pair every active Product Box with a placeholder-free `brochure.md`, maintain `<pitch-dir>/specyard-pitch.md`, and compile an interactive + print-to-PDF HTML showroom (`specyard brochure`).

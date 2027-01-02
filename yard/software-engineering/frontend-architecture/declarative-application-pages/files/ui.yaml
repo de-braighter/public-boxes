@@ -1,0 +1,26 @@
+# Only what differs from the page that follows from openapi.yaml and weave.yaml stands here.
+title: Repair Shop
+language: en-GB
+start:
+  title: Today
+  show:
+    - { count: /repairs, where: { status: OPEN }, label: Open repairs }
+    - { list: /repairs, where: { status: OPEN }, label: To do }
+pages:
+  /repairs:
+    title: Repairs
+    item: Repair
+    list: [title, customerId, price, status]
+    sections:
+      - { title: Order, fields: [title, customerId, price, status] }
+      - { title: Return, fields: [delivery, address] }
+    fields:
+      title: { label: What is broken }
+      customerId: { label: Customer, from: /customers, show: name }
+      delivery: { label: Goes back by, values: { PICKUP: Pick-up, POST: Post } }
+      address: { label: Address, when: { delivery: [POST] } }
+      price: { label: Price in CHF, decimals: 2 }
+      status: { label: State, values: { OPEN: Open, DONE: Done }, tones: { OPEN: info, DONE: success } }
+    actions:
+      finish: { label: Finish, confirm: "Is this repair done?" }
+  /customers: { title: Customers, item: Customer }

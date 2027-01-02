@@ -1,0 +1,65 @@
+openapi: 3.1.0
+info: { title: Repairs, version: 1.0.0 }
+
+paths:
+  /customers:
+    get: { responses: { "200": { $ref: "#/components/responses/Customers" } } }
+    post:
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } }
+      responses: { "201": { $ref: "#/components/responses/Customer" } }
+  /customers/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get: { responses: { "200": { $ref: "#/components/responses/Customer" } } }
+  /repairs:
+    get:
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [OPEN, DONE] } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses: { "200": { $ref: "#/components/responses/Repairs" } }
+    post:
+      requestBody: { $ref: "#/components/requestBodies/Repair" }
+      responses: { "201": { $ref: "#/components/responses/Repair" } }
+  /repairs/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get: { responses: { "200": { $ref: "#/components/responses/Repair" } } }
+    put:
+      requestBody: { $ref: "#/components/requestBodies/Repair" }
+      responses: { "200": { $ref: "#/components/responses/Repair" } }
+  /repairs/{id}/finish:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    post: { responses: { "200": { $ref: "#/components/responses/Repair" } } }
+
+components:
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: string } }
+  requestBodies:
+    Repair: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Repair" } } } }
+  responses:
+    Customer: { description: A customer, content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } }
+    Customers: { description: The customers, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Customer" } } } } }
+    Repair: { description: A repair, content: { application/json: { schema: { $ref: "#/components/schemas/Repair" } } } }
+    Repairs:
+      description: The repairs that match
+      headers: { X-Total-Count: { description: The number of all repairs that match, schema: { type: integer } } }
+      content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Repair" } } } }
+  schemas:
+    Customer:
+      type: object
+      required: [id, name]
+      additionalProperties: false
+      properties:
+        id: { type: string, readOnly: true }
+        name: { type: string, minLength: 1, maxLength: 100 }
+    Repair:
+      type: object
+      required: [id, title, customerId, delivery, status]
+      additionalProperties: false
+      properties:
+        id: { type: string, readOnly: true }
+        title: { type: string, minLength: 1, maxLength: 100 }
+        customerId: { type: string }
+        delivery: { type: string, enum: [PICKUP, POST] }
+        address: { type: string, maxLength: 200 }
+        price: { type: number, minimum: 0 }
+        status: { type: string, readOnly: true, enum: [OPEN, DONE], default: OPEN }

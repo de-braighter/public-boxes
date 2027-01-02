@@ -1,0 +1,11 @@
+mutates_state: true
+should_trigger:
+  - "onboard a new customer project into the GitOps Yard CRM with curated allowed shops"
+  - "run specyard-crm-onboard to create customers/checkout-service.yaml with assortment restrictions"
+  - "update a registered customer's project or repository assortment allowlist in specyard-crm"
+  - "register our workbench receipt and disabled shops in the central GitOps CRM repository"
+should_not_trigger:
+  - "squash merge pull request #42 onto main after Ubicloud CI passes"
+  - "open a Phase-1 brief pull request using specyard-pr"
+  - "scaffold a new four-tier skill inside yard/ai-engineering with specyard-skill-init"
+  - "compare Zod and Ajv price tags in the schema-validation specialist shop"

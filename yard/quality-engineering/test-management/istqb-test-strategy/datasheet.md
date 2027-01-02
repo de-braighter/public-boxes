@@ -2,7 +2,12 @@
 id: concept-istqb-test-strategy
 type: concept
 status: active
-version: "1.0.0"
+version: "1.0.1"
+releases:
+  - version: "1.0.1"
+    from_version: "1.0.0"
+    policy: optional
+    tier: no-op
 scope: "docs/testing/**"
 summary: >-
   Establishes a project-tailored English ISTQB Test Strategy defining product

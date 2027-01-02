@@ -1,6 +1,7 @@
 version: 1
 public_boxes:
   - arch-angular-feature-application
+  - arch-declarative-hexagon-weave
   - arch-modular-spring-service
   - arch-ports-and-adapters
   - arch-shared-core-adapters
@@ -10,16 +11,22 @@ public_boxes:
   - concept-angular-test-levels
   - concept-architectural-fitness-functions
   - concept-archunit-boundary-tests
+  - concept-catalog-change-delivery
   - concept-change-specification
+  - concept-closed-world-special-orders
   - concept-confluence-document-mirror
   - concept-container-health-and-graceful-shutdown
   - concept-contract-code-generation
+  - concept-declarative-application-pages
+  - concept-declarative-guard-clauses
+  - concept-declarative-interface-components
   - concept-design-notes-workflow
   - concept-disposable-container-e2e-harness
   - concept-domain-brain-authority
   - concept-expand-contract-migrations
   - concept-flyway-safe-migrations
   - concept-github-squash-delivery
+  - concept-gitops-yard-crm
   - concept-incident-follow-up
   - concept-istqb-test-concept
   - concept-istqb-test-manual
@@ -36,6 +43,8 @@ public_boxes:
   - concept-opentelemetry-structured-telemetry
   - concept-pii-redaction-and-retention
   - concept-portable-agent-skills
+  - concept-product-box-authoring
+  - concept-product-brochure-and-showroom
   - concept-readable-code-and-naming
   - concept-release-environments
   - concept-requirement-test-evidence
@@ -237,6 +246,21 @@ bundles:
       - concept-verifier-wave
       - concept-domain-brain-authority
     stacks: []
+  - id: bundle-hexagonal-service
+    title: Hexagonal Service Architecture
+    category: Backend Architecture
+    description: Three-zone Ports & Adapters hexagon, declarative icomponent
+      proxies, boundary fitness scanners, and guard clauses.
+    root_boxes:
+      - arch-ports-and-adapters
+      - concept-declarative-interface-components
+      - concept-declarative-guard-clauses
+    boxes:
+      - arch-ports-and-adapters
+      - concept-declarative-interface-components
+      - concept-architectural-fitness-functions
+      - concept-declarative-guard-clauses
+    stacks: []
   - id: bundle-http-api-operations
     title: Production HTTP API & Operations
     category: API & Observability
@@ -339,3 +363,21 @@ bundles:
       - concept-jira-issue-link
     stacks:
       - typescript-angular
+  - id: bundle-specyard-development
+    title: SpecYard Development
+    category: Platform Engineering
+    description: "For work on SpecYard itself: building and versioning Product
+      Boxes, and the way of a change from one pull request to the central server
+      and the public repository."
+    root_boxes:
+      - concept-product-box-authoring
+      - concept-catalog-change-delivery
+    boxes:
+      - concept-product-box-authoring
+      - concept-product-brochure-and-showroom
+      - concept-ai-first-markdown
+      - concept-catalog-change-delivery
+      - concept-github-squash-delivery
+      - concept-portable-agent-skills
+    stacks:
+      - typescript-node
